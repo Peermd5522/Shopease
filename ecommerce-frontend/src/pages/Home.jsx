@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -96,8 +96,12 @@ function Home(props) {
                 <div className="contact__info">
                     <p>{STORY.contact.lead}</p>
                     <a href={`mailto:${STORY.contact.email}`}>{STORY.contact.email}</a>
-                    <a href={`tel:${STORY.contact.phone.replace(/\s/g, "")}`}>
-                        {STORY.contact.phone}
+                    <a
+                        href={STORY.contact.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        View project on GitHub
                     </a>
                 </div>
             </footer>

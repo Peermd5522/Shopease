@@ -43,9 +43,9 @@ export const STORY = {
     },
 
     contact: {
-        lead: "Questions about an order? Write to us.",
-        email: "hello@shopease.example", // placeholder
-        phone: "+91 00000 00000" // placeholder
+        lead: "Questions or feedback? Let's connect.",
+        email: "peermd5522@gmail.com",
+        github: "https://github.com/Peermd5522/Shopease"
     }
 };
 
