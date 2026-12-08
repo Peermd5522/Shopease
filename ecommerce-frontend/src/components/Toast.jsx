@@ -1,3 +1,4 @@
+
 import "./Toast.css";
 
 function Toast({ show, message = "Added to Bag" }) {
@@ -6,7 +7,7 @@ function Toast({ show, message = "Added to Bag" }) {
 
     return (
 
-        <div className="toast">
+        <div className="toast glass" role="status">
 
             <div className="toast-icon">
                 ✓

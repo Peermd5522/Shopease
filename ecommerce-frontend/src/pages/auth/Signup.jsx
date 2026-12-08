@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../../styles/auth/Signup.css";
+import { API_URL } from "../../config";
 
 function Signup() {
     const navigate = useNavigate();
@@ -35,7 +36,7 @@ function Signup() {
             setLoading(true);
 
             const response = await fetch(
-                `${import.meta.env.VITE_API_URL}/auth/signup`,
+                `${API_URL}/auth/signup`,
                 {
                     method: "POST",
                     headers: {

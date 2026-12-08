@@ -155,7 +155,7 @@
 .profile-save-btn {
     flex: 1;
     background: var(--primary);
-    color: #ffffff;
+    color: var(--on-primary, #ffffff);
 }
 
 .profile-edit-btn:hover,

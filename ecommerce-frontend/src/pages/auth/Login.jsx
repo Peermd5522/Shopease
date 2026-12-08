@@ -42,7 +42,6 @@ function Login() {
             );
         }
 
-        console.log("Login successful:", data);
 
         setUser(data.user);
         setToken(data.token);
@@ -50,8 +49,6 @@ function Login() {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        console.log("User stored in AuthContext:", data.user);
-        console.log("Token stored in AuthContext:", data.token);
 
         navigate("/home");
 
@@ -106,7 +103,7 @@ function Login() {
                             placeholder="Enter your password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="username"
+                            autoComplete="current-password"
                         />
 
                     </div>

@@ -1,90 +1,46 @@
 
-/* TOAST */
-
-.toast {
-    position: fixed;
-    top: 30px;
-    right: 30px;
-    width: 320px;
-    max-width: calc(100% - 32px);
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 18px;
-    background: white;
-    border-radius: 22px;
-    box-shadow: 0 18px 45px rgba(0,0,0,.18);
-    z-index: 1000;
-    animation: slideIn .35s ease;
+/* Added-to-bag toast (liquid glass) */
+.toast{
+    position:fixed;
+    top:84px;
+    right:max(16px, env(safe-area-inset-right));
+    width:min(320px, calc(100% - 32px));
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 18px 12px 12px;
+    border-radius:999px;
+    z-index:1100;
+    animation:toast-in .55s var(--ease-out);
 }
 
-.toast-icon {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: #34c759;
-    color: white;
-    font-weight: bold;
+.toast-icon{
+    width:40px;
+    height:40px;
+    flex:none;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    background:var(--marigold);
+    color:var(--ink);
+    font-weight:800;
 }
 
-.toast-content {
-    min-width: 0;
+.toast-content h4{
+    margin:0;
+    font-size:15px;
+    font-weight:700;
+    color:var(--g-ink);
 }
 
-.toast-content h4 {
-    margin: 0;
-    font-size: 16px;
-}
-
-.toast-content p {
-    margin-top: 4px;
-    color: #6e6e73;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-/* ANIMATION */
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(120px);
+@keyframes toast-in{
+    from{
+        opacity:0;
+        transform:translateY(-12px) scale(.94);
     }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-    .toast {
-        top: 16px;
-        right: 16px;
-        width: 320px;
-        max-width: calc(100% - 32px);
-        padding: 14px;
-        gap: 12px;
-        border-radius: 18px;
-    }
-
-    .toast-icon {
-        width: 36px;
-        height: 36px;
-        font-size: 14px;
-    }
-
-    .toast-content h4 {
-        font-size: 14px;
-    }
-
-    .toast-content p {
-        font-size: 12px;
+    to{
+        opacity:1;
+        transform:none;
     }
 }

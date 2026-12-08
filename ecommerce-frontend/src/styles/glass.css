@@ -1,0 +1,135 @@
+
+/* =========================================================
+   SHOPEASE LIQUID GLASS
+   Layers: tinted fill → backdrop blur/saturate (+ edge
+   refraction in Chromium) → specular rim → soft top sheen.
+   ========================================================= */
+
+:root {
+    --ink: #0F1628;
+    --oat: #EFF7FA;
+    --scene: #13458E;
+    --scene-deep: #0F1628;
+    --marigold: #76F7F3;
+
+    --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:where(.glass) {
+    position: relative;
+}
+
+.glass {
+    --g-ink: var(--ink);
+    --g-top: rgba(255, 255, 255, 0.62);
+    --g-mid: rgba(255, 255, 255, 0.3);
+    --g-low: rgba(255, 255, 255, 0.4);
+    --g-rim-a: rgba(255, 255, 255, 0.95);
+    --g-rim-b: rgba(255, 255, 255, 0.1);
+    --g-shadow: rgba(15, 22, 40, 0.16);
+
+    isolation: isolate;
+    color: var(--g-ink);
+
+    background: linear-gradient(
+        150deg,
+        var(--g-top),
+        var(--g-mid) 52%,
+        var(--g-low)
+    );
+
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    backdrop-filter: blur(20px) saturate(1.8);
+
+    box-shadow:
+        0 12px 36px var(--g-shadow),
+        0 2px 6px rgba(15, 22, 40, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.2);
+}
+
+/* specular rim: bright where light hits (top-left, bottom-right) */
+.glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+        140deg,
+        var(--g-rim-a),
+        var(--g-rim-b) 34%,
+        var(--g-rim-b) 62%,
+        var(--g-rim-a)
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+}
+
+/* soft sheen across the upper half */
+.glass::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        120% 90% at 18% -10%,
+        rgba(255, 255, 255, 0.5),
+        transparent 55%
+    );
+    opacity: 0.7;
+}
+
+/* glass sitting on a saturated (dark) scene */
+.glass--dark,
+[data-tone="dark"] .glass--auto {
+    --g-ink: #fff;
+    --g-top: rgba(255, 255, 255, 0.3);
+    --g-mid: rgba(255, 255, 255, 0.1);
+    --g-low: rgba(255, 255, 255, 0.18);
+    --g-rim-a: rgba(255, 255, 255, 0.85);
+    --g-rim-b: rgba(255, 255, 255, 0.06);
+    --g-shadow: rgba(0, 0, 0, 0.35);
+}
+
+.dark .glass:not(.glass--dark):not(.glass--auto) {
+    --g-ink: var(--oat);
+    --g-top: rgba(255, 255, 255, 0.16);
+    --g-mid: rgba(255, 255, 255, 0.06);
+    --g-low: rgba(255, 255, 255, 0.1);
+    --g-rim-a: rgba(255, 255, 255, 0.5);
+    --g-rim-b: rgba(255, 255, 255, 0.04);
+    --g-shadow: rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--oat);
+    }
+
+    .glass--dark {
+        background: var(--scene-deep);
+    }
+}
+
+/* visible keyboard focus everywhere glass is interactive */
+.glass:focus-visible,
+.glass a:focus-visible,
+.glass button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}

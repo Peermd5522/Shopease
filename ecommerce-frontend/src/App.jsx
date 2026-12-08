@@ -12,7 +12,8 @@ import ProfilePage from "./pages/ProfilePage";
 import CartPage from "./pages/CartPage";
 import ProductPage from "./pages/ProductPage";
 
-import Hero from "./components/Hero";
+import { SmoothScrollProvider } from "./lib/smooth";
+
 import BottomNav from "./components/BottomNav";
 import Toast from "./components/Toast";
 
@@ -50,6 +51,20 @@ function App() {
 
     const location = useLocation();
 
+    const isAuthRoute =
+        location.pathname === "/login" ||
+        location.pathname === "/signup";
+
+    const isAdminRoute =
+        location.pathname.startsWith("/admin");
+
+    const routeClass =
+        location.pathname === "/home"
+            ? "route-story"
+            : isAuthRoute || isAdminRoute
+                ? ""
+                : "route-page";
+
 
     // CART
 
@@ -82,7 +97,7 @@ function App() {
 
     // SORTING
 
-    const sort = "default";
+    const [sort, setSort] = useState("default");
 
 
     // TOAST
@@ -142,9 +157,18 @@ function App() {
     useEffect(() => {
 
         fetch(`${API_URL}/products`)
-            .then((response) => response.json())
+            .then((response) => {
+                if (!response.ok) {
+                    throw new Error("Unable to fetch products.");
+                }
+
+                return response.json();
+            })
             .then((data) => {
-                console.log(data);
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid product data.");
+                }
+
                 setProducts(data);
             })
             .catch((error) => {
@@ -192,7 +216,7 @@ function App() {
 
     // SEARCH RANKING + SORTING
 
-    const sortedProducts = [...filteredProducts];
+
 
     const searchTerm = search.trim().toLowerCase();
 
@@ -213,6 +237,13 @@ function App() {
         return 0;
     };
 
+
+    const sortedProducts = searchTerm
+        ? filteredProducts.filter(
+            product => getSearchScore(product) > 0
+        )
+        : [...filteredProducts];
+
     sortedProducts.sort((a, b) => {
 
         if (searchTerm) {
@@ -225,9 +256,13 @@ function App() {
             }
         }
 
-        if (sort === "low-high") return a.price - b.price;
+        if (sort === "low-high") {
+            return a.price - b.price;
+        }
 
-        if (sort === "high-low") return b.price - a.price;
+        if (sort === "high-low") {
+            return b.price - a.price;
+        }
 
         if (sort === "a-z") {
             return (a.name || "").localeCompare(b.name || "");
@@ -237,13 +272,24 @@ function App() {
             return (b.name || "").localeCompare(a.name || "");
         }
 
+        if (sort === "rating-low-high") {
+            return Number(a.rating) - Number(b.rating);
+        }
+
+        if (sort === "rating-high-low") {
+            return Number(b.rating) - Number(a.rating);
+        }
+
         return 0;
     });
 
 
     // ADD TO CART
 
-    function addToCart(product) {
+    function addToCart(product, qty = 1) {
+
+        const amount =
+            Number.isInteger(qty) && qty > 0 ? qty : 1;
 
         const existingItem = cart.find(
             (item) => item._id === product._id
@@ -256,7 +302,7 @@ function App() {
                     item._id === product._id
                         ? {
                             ...item,
-                            quantity: item.quantity + 1,
+                            quantity: item.quantity + amount,
                         }
                         : item
                 )
@@ -268,7 +314,7 @@ function App() {
                 ...cart,
                 {
                     ...product,
-                    quantity: 1,
+                    quantity: amount,
                 },
             ]);
 
@@ -405,225 +451,225 @@ function App() {
 
     return (
 
-        <div className="app">
+        <SmoothScrollProvider>
 
-            <div className={theme}>
+            <div className="app">
 
-                <Toast
-                    show={showToast}
-                    message="Added to Bag"
-                />
+                <div className={`${theme} app-theme ${routeClass}`}>
 
-
-                {/* APP LAYOUT */}
-
-                <AppLayout
-                    chatOpen={chatOpen}
-                    setChatOpen={setChatOpen}
-                    navbarProps={{
-                        cartCount,
-                        toggleSearch,
-                        searchOpen,
-                        closeSearch,
-                        search,
-                        setSearch,
-                        theme,
-                        toggleTheme
-                    }}
-                />
-
-
-                {/* ROUTES */}
-
-                <Routes>
-
-                    <Route
-                        path="/"
-                        element={<Navigate to="/login" replace />}
-                    />
-
-                    <Route
-                        path="/login"
-                        element={<Login />}
-                    />
-
-                    <Route
-                        path="/signup"
-                        element={<Signup />}
-                    />
-
-                    <Route
-                        path="/profile"
-                        element={
-                            <ProtectedRoute>
-                                <ProfilePage />
-                            </ProtectedRoute>
-                        }
+                    <Toast
+                        show={showToast}
+                        message="Added to Bag"
                     />
 
 
-                    {/* HOME */}
+                    {/* APP LAYOUT */}
 
-                    <Route
-                        path="/home"
-                        element={
-                            <>
+                    <AppLayout
+                        chatOpen={chatOpen}
+                        setChatOpen={setChatOpen}
+                        navbarProps={{
+                            cartCount,
+                            toggleSearch,
+                            searchOpen,
+                            closeSearch,
+                            search,
+                            setSearch,
+                            theme,
+                            toggleTheme
+                        }}
+                    />
 
-                                <Hero />
 
+                    {/* ROUTES */}
+
+                    <Routes>
+
+                        <Route
+                            path="/"
+                            element={<Navigate to="/login" replace />}
+                        />
+
+                        <Route
+                            path="/login"
+                            element={<Login />}
+                        />
+
+                        <Route
+                            path="/signup"
+                            element={<Signup />}
+                        />
+
+                        <Route
+                            path="/profile"
+                            element={
+                                <ProtectedRoute>
+                                    <ProfilePage />
+                                </ProtectedRoute>
+                            }
+                        />
+
+
+                        {/* HOME */}
+
+                        <Route
+                            path="/home"
+                            element={
                                 <Home
+                                    catalog={products}
                                     products={sortedProducts}
+                                    allProducts={products}
                                     addToCart={addToCart}
                                     category={category}
                                     setCategory={setCategory}
+                                    sort={sort}
+                                    setSort={setSort}
                                     toggleWishlist={toggleWishlist}
                                     wishlist={wishlist}
                                 />
-
-                            </>
-                        }
-                    />
-
-
-                    {/* PRODUCT DETAILS */}
-
-                    <Route
-                        path="/product/:id"
-                        element={
-                            <ProductPage
-                                products={products}
-                                addToCart={addToCart}
-                                toggleWishlist={toggleWishlist}
-                                wishlist={wishlist}
-                            />
-                        }
-                    />
-
-
-                    {/* CART */}
-
-                    <Route
-                        path="/cart"
-                        element={
-                            <CartPage
-                                cart={cart}
-                                total={total}
-                                deleteItem={deleteItem}
-                                increaseQuantity={increaseQuantity}
-                                decreaseQuantity={decreaseQuantity}
-                            />
-                        }
-                    />
-
-
-                    {/* CHECKOUT */}
-
-                    <Route
-                        path="/checkout"
-                        element={
-                            <CheckoutPage
-                                cart={cart}
-                                total={total}
-                                clearCart={clearCart}
-                            />
-                        }
-                    />
-
-
-                    {/* ORDER SUCCESS */}
-
-                    <Route
-                        path="/order-success"
-                        element={<OrderSuccessPage />}
-                    />
-
-
-                    {/* WISHLIST */}
-
-                    <Route
-                        path="/wishlist"
-                        element={
-                            <WishlistPage
-                                wishlist={wishlist}
-                                toggleWishlist={toggleWishlist}
-                                addToCart={addToCart}
-                            />
-                        }
-                    />
-
-
-                    {/* ADMIN DASHBOARD */}
-
-                    <Route
-                        path="/admin"
-                        element={
-                            <AdminRoute>
-                                <AdminDashboard />
-                            </AdminRoute>
-                        }
-                    />
-
-
-                    {/* ADD PRODUCT */}
-
-                    <Route
-                        path="/admin/products/add"
-                        element={
-                            <AdminRoute>
-                                <AddProduct />
-                            </AdminRoute>
-                        }
-                    />
-
-
-                    {/* EDIT PRODUCT */}
-
-                    <Route
-                        path="/admin/products/edit/:id"
-                        element={
-                            <AdminRoute>
-                                <EditProduct />
-                            </AdminRoute>
-                        }
-                    />
-
-
-                    {/* ADMIN PRODUCTS */}
-
-                    <Route
-                        path="/admin/products"
-                        element={
-                            <AdminRoute>
-                                <AdminProducts />
-                            </AdminRoute>
-                        }
-                    />
-
-                </Routes>
-
-
-                {/* BOTTOM NAVIGATION */}
-
-                {location.pathname !== "/login" &&
-                    location.pathname !== "/signup" &&
-                    location.pathname !== "/profile" && (
-
-                        <BottomNav
-                            search={search}
-                            setSearch={setSearch}
-                            searchOpen={searchOpen}
-                            setSearchOpen={setSearchOpen}
-                            category={category}
-                            setCategory={setCategory}
-                            categories={categories}
-                            chatOpen={chatOpen}
+                            }
                         />
 
-                    )}
+
+                        {/* PRODUCT DETAILS */}
+
+                        <Route
+                            path="/product/:id"
+                            element={
+                                <ProductPage
+                                    products={products}
+                                    addToCart={addToCart}
+                                    toggleWishlist={toggleWishlist}
+                                    wishlist={wishlist}
+                                />
+                            }
+                        />
+
+
+                        {/* CART */}
+
+                        <Route
+                            path="/cart"
+                            element={
+                                <CartPage
+                                    cart={cart}
+                                    total={total}
+                                    deleteItem={deleteItem}
+                                    increaseQuantity={increaseQuantity}
+                                    decreaseQuantity={decreaseQuantity}
+                                />
+                            }
+                        />
+
+
+                        {/* CHECKOUT */}
+
+                        <Route
+                            path="/checkout"
+                            element={
+                                <CheckoutPage
+                                    cart={cart}
+                                    total={total}
+                                    clearCart={clearCart}
+                                />
+                            }
+                        />
+
+
+                        {/* ORDER SUCCESS */}
+
+                        <Route
+                            path="/order-success"
+                            element={<OrderSuccessPage />}
+                        />
+
+
+                        {/* WISHLIST */}
+
+                        <Route
+                            path="/wishlist"
+                            element={
+                                <WishlistPage
+                                    wishlist={wishlist}
+                                    toggleWishlist={toggleWishlist}
+                                    addToCart={addToCart}
+                                />
+                            }
+                        />
+
+
+                        {/* ADMIN DASHBOARD */}
+
+                        <Route
+                            path="/admin"
+                            element={
+                                <AdminRoute>
+                                    <AdminDashboard />
+                                </AdminRoute>
+                            }
+                        />
+
+
+                        {/* ADD PRODUCT */}
+
+                        <Route
+                            path="/admin/products/add"
+                            element={
+                                <AdminRoute>
+                                    <AddProduct />
+                                </AdminRoute>
+                            }
+                        />
+
+
+                        {/* EDIT PRODUCT */}
+
+                        <Route
+                            path="/admin/products/edit/:id"
+                            element={
+                                <AdminRoute>
+                                    <EditProduct />
+                                </AdminRoute>
+                            }
+                        />
+
+
+                        {/* ADMIN PRODUCTS */}
+
+                        <Route
+                            path="/admin/products"
+                            element={
+                                <AdminRoute>
+                                    <AdminProducts />
+                                </AdminRoute>
+                            }
+                        />
+
+                    </Routes>
+
+
+                    {/* BOTTOM NAVIGATION */}
+
+                    {(/^\/home\/?$/i.test(location.pathname)) && (
+
+                            <BottomNav
+                                search={search}
+                                setSearch={setSearch}
+                                searchOpen={searchOpen}
+                                setSearchOpen={setSearchOpen}
+                                category={category}
+                                setCategory={setCategory}
+                                categories={categories}
+                                chatOpen={chatOpen}
+                            />
+
+                        )}
+
+                </div>
 
             </div>
 
-        </div>
+        </SmoothScrollProvider>
 
     );
 

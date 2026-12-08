@@ -1,42 +1,62 @@
 
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import "../styles/ProductPage.css";
 import { API_URL } from "../config";
 
 function ProductPage(props) {
     const { id } = useParams();
-    const navigate = useNavigate();
+
+    return (
+        <ProductDetails
+            key={id}
+            {...props}
+            id={id}
+        />
+    );
+}
+
+function ProductDetails({ id, ...props }) {
+
 
     const [product, setProduct] = useState(null);
     const [error, setError] = useState("");
 
     useEffect(() => {
-        setProduct(null);
-        setError("");
+        const controller = new AbortController();
 
-        fetch(`${API_URL}/products/${id}`)
+        fetch(`${API_URL}/products/${id}`, {
+            signal: controller.signal
+        })
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Product not found");
                 }
                 return response.json();
             })
-            .then((data) => setProduct(data))
+            .then((data) => {
+                if (!controller.signal.aborted) {
+                    setProduct(data);
+                }
+            })
             .catch((error) => {
+                if (controller.signal.aborted) return;
+
                 console.error("Error fetching product:", error);
                 setError(error.message);
             });
+
+        return () => {
+            controller.abort();
+        };
     }, [id]);
 
     if (error) {
         return (
             <div className="product-page">
                 <h2>{error}</h2>
-                <button onClick={() => navigate("/")}>
-                    Back to Home
-                </button>
+
             </div>
         );
     }
@@ -63,12 +83,7 @@ function ProductPage(props) {
     return (
         <main className="product-page">
 
-            <button
-                className="product-back-button"
-                onClick={() => navigate(-1)}
-            >
-                ← Back
-            </button>
+
 
             <section className="product-details">
 

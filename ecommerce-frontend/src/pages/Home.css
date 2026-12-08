@@ -1,224 +1,213 @@
 
-/* ==============================
-   HOME PAGE
-============================== */
-
 .home {
-    padding: 0 0 100px;
+    background: var(--bg);
+}
+
+/* ---------- shop ---------- */
+
+.shop {
+    padding: clamp(72px, 9vw, 130px) clamp(20px, 5vw, 72px) 96px;
     background: var(--bg);
     color: var(--text);
-    transition: background 0.35s ease, color 0.35s ease;
 }
 
-/* ==============================
-   HERO SECTION
-============================== */
-
-.home-hero {
-    min-height: 480px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 90px 30px;
-    background: var(--card);
-    overflow: hidden;
-    transition: background 0.35s ease;
-}
-
-.hero-content {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.hero-eyebrow,
-.section-eyebrow {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: var(--text-secondary);
-    margin-bottom: 22px;
-}
-
-.hero-content h1 {
-    font-size: clamp(42px, 6vw, 76px);
-    font-weight: 650;
-    letter-spacing: -4px;
-    line-height: 1.08;
-    margin: 0;
-    color: var(--text);
-}
-
-.hero-content p {
-    font-size: 19px;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin: 24px 0 30px;
-}
-
-.hero-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 24px;
-    border-radius: 30px;
-    background: var(--primary);
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-        background 0.25s ease,
-        transform 0.25s ease;
-}
-
-.hero-button:hover {
-    filter: brightness(1.1);
-    transform: translateY(-2px);
-}
-
-.hero-button span {
-    font-size: 18px;
-}
-
-/* ==============================
-   PRODUCT COLLECTION
-============================== */
-
-.shop-collection {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 85px 60px 30px;
-}
-
-.collection-heading {
+.shop__head {
+    max-width: 1400px;
+    margin: 0 auto 8px;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 42px;
+    gap: 16px 40px;
+    flex-wrap: wrap;
 }
 
-.collection-heading h2 {
-    font-size: clamp(30px, 4vw, 44px);
-    font-weight: 650;
-    letter-spacing: -1.8px;
-    margin: 0;
+.shop__head h2 {
+    font-size: clamp(64px, 11vw, 150px);
+    font-weight: 600;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
     color: var(--text);
 }
 
-.collection-heading p {
-    font-size: 15px;
+.shop__head p {
+    max-width: 26ch;
+    padding-bottom: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.45;
     color: var(--text-secondary);
-    margin: 0 0 5px;
 }
 
-/* ==============================
-   PRODUCT GRID
-============================== */
-
-.home .products {
+.products {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    justify-items: stretch;
-    align-items: start;
-    gap: 38px 30px;
-    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 28px;
+    max-width: 1400px;
     margin: 0 auto;
 }
 
-.home .products .product-card {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
+.shop__empty {
+    max-width: 1400px;
+    margin: 24px auto 0;
+    text-align: center;
+    font-size: 17px;
+    color: var(--text-secondary);
 }
-
-/* ==============================
-   TABLET
-============================== */
 
 @media (max-width: 1024px) {
-
-    .home-hero {
-        min-height: 400px;
-        padding: 75px 25px;
-    }
-
-    .shop-collection {
-        padding: 70px 35px 25px;
-    }
-
-    .home .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 30px 24px;
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
     }
 }
 
-/* ==============================
-   MOBILE
-============================== */
+@media (max-width: 640px) {
+    .products {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
 
-@media (max-width: 768px) {
+/* ---------- contact / footer ---------- */
 
-    .home {
-        padding-bottom: 80px;
+.contact {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 48px;
+    flex-wrap: wrap;
+    padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 72px) 150px;
+    background: var(--bg);
+    color: var(--text);
+    border-top: 1px solid var(--color-border);
+}
+
+.contact__mark {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--text);
+}
+
+.contact__mark em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--primary);
+}
+
+.contact__info {
+    display: grid;
+    gap: 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.contact__info p {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.contact__info a {
+    width: fit-content;
+    border-bottom: 1.5px solid var(--marigold);
+    transition: color 0.25s ease;
+}
+
+.contact__info a:hover {
+    color: var(--primary);
+}
+
+/* BACKGROUND PALETTE START */
+
+.light .shop,
+.light .contact {
+    background: #EFF7FA;
+}
+
+/* Preserve the existing dark theme */
+
+.dark .shop,
+.dark .contact {
+    background: var(--bg);
+}
+
+/* BACKGROUND PALETTE END */
+
+
+/* SHOPEASE TWO-COLUMN HOME GRID */
+
+@media (max-width: 1199px),
+       (hover: none) and (pointer: coarse) and (max-width: 1366px) {
+
+    .home #shop .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(10px, 2vw, 24px);
+        justify-items: stretch;
     }
 
-    .home-hero {
-        min-height: 350px;
-        padding: 65px 22px;
+    .home #shop .products > .product-card {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 640px) {
+
+    .home #shop {
+        padding-inline: 12px;
     }
 
-    .hero-eyebrow {
+    .home #shop .products > .product-card {
+        padding: 8px;
+        border-radius: 18px;
+    }
+
+    .home #shop .product-card .product-image {
+        height: auto;
+        aspect-ratio: 1 / 1;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+    }
+
+    .home #shop .product-card .wishlist-button {
+        width: 44px;
+        height: 44px;
+        top: 4px;
+        right: 4px;
+    }
+
+    .home #shop .product-card .product-info {
+        min-width: 0;
+        padding-inline: 2px;
+        gap: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    .home #shop .product-card .product-brand {
         font-size: 10px;
-        letter-spacing: 1.5px;
+        letter-spacing: .08em;
     }
 
-    .hero-content h1 {
-        font-size: clamp(39px, 10vw, 54px);
-        letter-spacing: -2.5px;
+    .home #shop .product-card .product-info h3 {
+        font-size: 14px;
     }
 
-    .hero-content p {
-        font-size: 15px;
-        margin: 20px 0 25px;
+    .home #shop .product-card .product-price {
+        font-size: clamp(19px, 5vw, 25px);
     }
 
-    .shop-collection {
-        padding: 55px 20px 20px;
-    }
-
-    .collection-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 30px;
-    }
-
-    .collection-heading h2 {
-        font-size: 31px;
-        letter-spacing: -1.2px;
-    }
-
-    .home .products {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 14px;
-    }
-}
-
-/* ==============================
-   SMALL MOBILE
-============================== */
-
-@media (max-width: 380px) {
-
-    .shop-collection {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .home .products {
-        gap: 20px 10px;
+    .home #shop .product-card .add-button {
+        margin: 12px 0 0;
+        min-height: 44px;
+        height: auto;
+        padding: 8px 4px;
+        font-size: 12px;
     }
 }

@@ -10,12 +10,7 @@ function Cart(props) {
 
         <div className="cart-page">
 
-            <button
-                className="back-button"
-                onClick={() => navigate(-1)}
-            >
-                ← Back
-            </button>
+
 
             <h1 className="cart-title">
                 Shopping Bag

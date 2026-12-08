@@ -76,7 +76,7 @@ function Chatbot({ isOpen, onClose }) {
     if (!isOpen) return null;
 
     return (
-        <div className="chatbot-container">
+        <div className="chatbot-container" data-lenis-prevent>
             <div className="chatbot-window">
 
                 <div className="chatbot-header">

@@ -23,9 +23,7 @@
     font-family: inherit;
 }
 
-/* =================================
-   CHAT WINDOW
-================================= */
+/* Chat window */
 
 .chatbot-window {
     width: 350px;
@@ -39,28 +37,26 @@
     flex-direction: column;
     overflow: hidden;
 
-    background: color-mix(in srgb, var(--card) 94%, transparent);
+    background: rgba(255, 255, 255, 0.92);
 
     backdrop-filter: blur(35px) saturate(180%);
     -webkit-backdrop-filter: blur(35px) saturate(180%);
 
-    border: 1px solid var(--border);
+    border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 25px;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.16),
+        0 4px 12px rgba(0, 0, 0, 0.05),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
 
     transform-origin: bottom right;
 
     animation: chatbotOpen 0.42s
         cubic-bezier(0.16, 1, 0.3, 1) both;
-
-    color: var(--text);
-    transition: background 0.35s ease, border-color 0.35s ease;
 }
 
-/* =================================
-   OPENING ANIMATION
-================================= */
+/* Smooth Apple-like opening */
 
 @keyframes chatbotOpen {
     from {
@@ -76,9 +72,7 @@
     }
 }
 
-/* =================================
-   HEADER
-================================= */
+/* Header */
 
 .chatbot-header {
     flex-shrink: 0;
@@ -89,13 +83,14 @@
     justify-content: space-between;
     align-items: center;
 
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.82);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.055);
 }
 
 .chatbot-header h3 {
     margin: 0;
-    color: var(--text);
+
+    color: #0F1628;
 
     font-size: 15px;
     font-weight: 600;
@@ -107,7 +102,7 @@
     display: block;
     margin-top: 4px;
 
-    color: #30a46c;
+    color: #34a853;
 
     font-size: 11px;
     font-weight: 500;
@@ -122,8 +117,8 @@
     border: none;
     border-radius: 50%;
 
-    background: var(--surface-elevated);
-    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.055);
+    color: #555;
 
     display: flex;
     align-items: center;
@@ -134,13 +129,11 @@
 }
 
 .chatbot-header button:hover {
-    background: var(--border);
+    background: rgba(0, 0, 0, 0.1);
     transform: scale(1.06);
 }
 
-/* =================================
-   MESSAGES
-================================= */
+/* Messages */
 
 .chatbot-messages {
     flex: 1;
@@ -153,10 +146,10 @@
     flex-direction: column;
     gap: 13px;
 
-    background: var(--surface);
+    background: rgba(248, 248, 250, 0.78);
 
     scrollbar-width: thin;
-    scrollbar-color: var(--border) transparent;
+    scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
 }
 
 .chatbot-messages::-webkit-scrollbar {
@@ -164,13 +157,11 @@
 }
 
 .chatbot-messages::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: rgba(0, 0, 0, 0.15);
     border-radius: 10px;
 }
 
-/* =================================
-   MESSAGE BUBBLES
-================================= */
+/* Message bubbles */
 
 .chat-message {
     max-width: 82%;
@@ -189,8 +180,8 @@
 .chat-message.bot {
     align-self: flex-start;
 
-    background: var(--surface-elevated);
-    color: var(--text);
+    background: #e9e9eb;
+    color: #0F1628;
 
     border-bottom-left-radius: 6px;
 }
@@ -198,15 +189,13 @@
 .chat-message.user {
     align-self: flex-end;
 
-    background: var(--primary);
-    color: #ffffff;
+    background: #13458E;
+    color: white;
 
     border-bottom-right-radius: 6px;
 }
 
-/* =================================
-   PRODUCT RECOMMENDATIONS
-================================= */
+/* Product recommendations */
 
 .chatbot-product-list {
     display: flex;
@@ -219,20 +208,19 @@
 .chatbot-product-card {
     padding: 12px 14px;
 
-    border: 1px solid var(--border);
+    border: 1px solid rgba(0, 0, 0, 0.07);
     border-radius: 14px;
 
-    background: var(--card);
-    color: var(--text);
+    background: rgba(255, 255, 255, 0.9);
 
-    box-shadow: var(--shadow);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
 
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .chatbot-product-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--shadow);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
 }
 
 .chatbot-product-name {
@@ -241,7 +229,7 @@
     border: none;
     background: none;
 
-    color: var(--primary);
+    color: #13458E;
 
     font-size: 13px;
     font-weight: 600;
@@ -258,15 +246,13 @@
 .chatbot-product-card p {
     margin: 5px 0 0;
 
-    color: var(--text-secondary);
+    color: #50677F;
 
     font-size: 12px;
     font-weight: 400;
 }
 
-/* =================================
-   INPUT
-================================= */
+/* Input */
 
 .chatbot-input {
     flex-shrink: 0;
@@ -277,8 +263,8 @@
     align-items: center;
     gap: 9px;
 
-    background: var(--card);
-    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.92);
+    border-top: 1px solid rgba(0, 0, 0, 0.055);
 }
 
 .chatbot-input input {
@@ -287,11 +273,11 @@
 
     padding: 12px 16px;
 
-    border: 1px solid var(--border);
+    border: 1px solid #D5E3EE;
     border-radius: 22px;
 
-    background: var(--surface);
-    color: var(--text);
+    background: #EFF7FA;
+    color: #0F1628;
 
     outline: none;
 
@@ -303,14 +289,14 @@
 }
 
 .chatbot-input input::placeholder {
-    color: var(--text-secondary);
+    color: #647C94;
 }
 
 .chatbot-input input:focus {
-    border-color: var(--primary);
-    background: var(--card);
+    border-color: #13458E;
+    background: white;
 
-    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.09);
+    box-shadow: 0 0 0 3px rgba(19, 69, 142, 0.09);
 }
 
 .chatbot-input button {
@@ -321,8 +307,8 @@
     border: none;
     border-radius: 50%;
 
-    background: var(--primary);
-    color: #ffffff;
+    background: #13458E;
+    color: white;
 
     display: flex;
     align-items: center;
@@ -333,7 +319,7 @@
 }
 
 .chatbot-input button:hover:not(:disabled) {
-    background: var(--primary-hover);
+    background: #103873;
     transform: scale(1.05);
 }
 
@@ -342,9 +328,7 @@
     cursor: not-allowed;
 }
 
-/* =================================
-   MOBILE
-================================= */
+/* Mobile */
 
 @media (max-width: 480px) {
     .chatbot-container {
@@ -363,9 +347,7 @@
     }
 }
 
-/* =================================
-   ACCESSIBILITY
-================================= */
+/* Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
     .chatbot-window {

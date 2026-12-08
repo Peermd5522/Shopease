@@ -1,71 +1,106 @@
+﻿
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
+import IntroReel from "../components/story/IntroReel";
+import ProcessScene from "../components/story/ProcessScene";
+import FeaturedScene from "../components/story/FeaturedScene";
+import CategoryBar from "../components/CategoryBar";
 import ProductCard from "../components/ProductCard";
-import Chatbot from "../components/Chatbot";
+
+import { useSmooth } from "../lib/smoothContext";
+import { STORY } from "../lib/storyConfig";
+
+import "../components/story/story.css";
 import "./Home.css";
 
 function Home(props) {
+    const {
+        catalog = [],
+        products = [],
+        addToCart,
+        toggleWishlist,
+        wishlist,
+        category,
+        setCategory,
+        sort,
+        setSort
+    } = props;
+
+    const location = useLocation();
+    const smooth = useSmooth();
+
+    /* later scenes only start loading once the intro has played */
+    const [introDone, setIntroDone] = useState(false);
+
+    /* arrived from another page via a nav link ("Shop", "Contact") */
+    useEffect(() => {
+        const id = location.state?.scrollTo;
+        if (!id) return undefined;
+
+        const t = setTimeout(() => smooth.scrollTo(`#${id}`), 160);
+        return () => clearTimeout(t);
+    }, [location.state, smooth]);
+
     return (
         <div className="home">
+            <IntroReel products={catalog} onDone={() => setIntroDone(true)} />
 
-            {/* Hero Section */}
-            <section className="home-hero">
-                <div className="hero-content">
-                    <span className="hero-eyebrow">
-                        THE SHOP EASE COLLECTION
-                    </span>
+            <ProcessScene products={catalog} enabled={introDone} />
 
-                    <h1>
-                        Discover more.
-                        <br />
-                        Experience better.
-                    </h1>
+            <FeaturedScene
+                catalog={catalog}
+                addToCart={addToCart}
+                enabled={introDone}
+            />
 
-                    <p>
-                        Thoughtfully selected products.
-                        Everything you love, all in one place.
-                    </p>
+            <section id="shop" className="shop" data-tone="light">
+                <header className="shop__head">
+                    <h2>{STORY.shop.title}</h2>
+                    <p>{STORY.shop.lead}</p>
+                </header>
 
-                    <a href="#shop-collection" className="hero-button">
-                        Explore Collection
-                        <span>↗</span>
-                    </a>
-                </div>
-            </section>
-
-            {/* Product Collection */}
-            <section
-                className="shop-collection"
-                id="shop-collection"
-            >
-                <div className="collection-heading">
-                    <div>
-                        <span className="section-eyebrow">
-                            CURATED FOR YOU
-                        </span>
-
-                        <h2>Explore our collection.</h2>
-                    </div>
-
-                    <p>
-                        Find something you'll love.
-                    </p>
-                </div>
+                <CategoryBar
+                    category={category}
+                    setCategory={setCategory}
+                    sort={sort}
+                    setSort={setSort}
+                />
 
                 <div className="products">
-                    {props.products.map((item) => (
+                    {products.map((item) => (
                         <ProductCard
                             key={item._id}
                             product={item}
-                            addToCart={props.addToCart}
-                            toggleWishlist={props.toggleWishlist}
-                            wishlist={props.wishlist}
+                            addToCart={addToCart}
+                            toggleWishlist={toggleWishlist}
+                            wishlist={wishlist}
                         />
                     ))}
                 </div>
+
+                {products.length === 0 && (
+                    <p className="shop__empty">
+                        {catalog.length === 0
+                            ? "Stocking the shelves…"
+                            : "Nothing matches that. Clear the search or try another category."}
+                    </p>
+                )}
             </section>
 
-            <Chatbot />
+            <footer id="contact" className="contact" data-tone="light">
+                <p className="contact__mark">
+                    Shop<em>ease</em>
+                </p>
 
+                <div className="contact__info">
+                    <p>{STORY.contact.lead}</p>
+                    <a href={`mailto:${STORY.contact.email}`}>{STORY.contact.email}</a>
+                    <a href={`tel:${STORY.contact.phone.replace(/\s/g, "")}`}>
+                        {STORY.contact.phone}
+                    </a>
+                </div>
+            </footer>
         </div>
     );
 }

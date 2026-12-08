@@ -1,0 +1,1890 @@
+
+/* =========================================================
+   SHOPEASE
+   ELECTRIC AQUA / STEEL AZURE / CORBEAU
+   ========================================================= */
+
+:root {
+
+    --electric-aqua: #76F7F3;
+    --steel-azure: #13458E;
+    --corbeau: #0F1628;
+
+    --ink: #0F1628;
+    --oat: #EFF7FA;
+    --scene: #13458E;
+    --scene-deep: #0F1628;
+    --marigold: #76F7F3;
+}
+
+/* =========================================================
+   LIGHT MODE
+   ========================================================= */
+
+:root,
+.app-theme.light {
+
+    --color-background: #EFF7FA;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #E8F2F7;
+
+    --color-text: #0F1628;
+    --color-text-secondary: #50677F;
+    --color-text-tertiary: #647C94;
+    --color-border: #D5E3EE;
+
+    --color-primary: #13458E;
+    --color-primary-hover: #103873;
+
+    --bg: #EFF7FA;
+    --card: #FFFFFF;
+    --surface: #E8F2F7;
+    --surface-elevated: #FFFFFF;
+
+    --text: #0F1628;
+    --text-secondary: #50677F;
+
+    --primary: #13458E;
+    --primary-hover: #103873;
+    --on-primary: #FFFFFF;
+
+    --border: #D5E3EE;
+
+    --capsule-bg: #FFFFFF;
+    --capsule-edge: #D7E4F0;
+    --capsule-selected: #EDF4FC;
+    --capsule-text: #0F1628;
+    --capsule-hover: #E5EFF8;
+
+    --apple-blue: #007AFF;
+
+    --capsule-shadow:
+        0 12px 32px rgba(15,22,40,.12),
+        inset 0 1px 1px #FFFFFF;
+}
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+.app-theme.dark {
+
+    --color-background: #0F1628;
+    --color-surface: #1C293F;
+    --color-surface-soft: #172237;
+
+    --color-text: #F2F9FF;
+    --color-text-secondary: #B3C5D9;
+    --color-text-tertiary: #91A8C0;
+    --color-border: #30435E;
+
+    --color-primary: #76F7F3;
+    --color-primary-hover: #A6FFFC;
+
+    --bg: #0F1628;
+    --card: #1C293F;
+    --surface: #172237;
+    --surface-elevated: #25364F;
+
+    --text: #F2F9FF;
+    --text-secondary: #B3C5D9;
+
+    --primary: #76F7F3;
+    --primary-hover: #A6FFFC;
+    --on-primary: #0F1628;
+
+    --border: #30435E;
+
+    --capsule-bg: #202D43;
+    --capsule-edge: #3C506D;
+    --capsule-selected: #101C30;
+    --capsule-text: #F2F9FF;
+    --capsule-hover: #30445F;
+
+    --apple-blue: #0A84FF;
+
+    --capsule-shadow:
+        0 14px 36px rgba(0,0,0,.30),
+        inset 0 1px 1px rgba(255,255,255,.12);
+}
+
+/* =========================================================
+   CINEMATIC BACKGROUNDS
+   ========================================================= */
+
+/* Hero: atmospheric aqua glow */
+
+.app-theme #top.journey-intro {
+
+    background:
+        radial-gradient(
+            ellipse at 83% 65%,
+            rgba(118,247,243,.36),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 90% 5%,
+            #13458E,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #0F1628,
+            #112746 70%,
+            #13458E
+        );
+
+    color: #F2F9FF;
+}
+
+.app-theme #top.journey-intro h1 {
+    color: #F2F9FF;
+}
+
+.app-theme #top.journey-intro h1 em,
+.app-theme #top .journey-kicker,
+.app-theme #top .journey-intro__place svg {
+    color: #76F7F3;
+}
+
+.app-theme #top.journey-intro p,
+.app-theme #top .journey-intro__place {
+    color: #C5DCEB;
+}
+
+/* Process: steel azure */
+
+.app-theme #story.scene--process {
+
+    background:
+        radial-gradient(
+            ellipse at 20% 55%,
+            rgba(118,247,243,.18),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 45% 50%,
+            #13458E,
+            #0F1628 95%
+        );
+
+    color: #F2F9FF;
+}
+
+/* Featured: corbeau with electric aqua glow */
+
+.app-theme #picks.scene--featured {
+
+    background:
+        radial-gradient(
+            ellipse at 90% 18%,
+            rgba(118,247,243,.28),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 72% 65%,
+            #13458E,
+            transparent 48%
+        ),
+        #0F1628;
+
+    color: #F2F9FF;
+}
+
+.app-theme #picks .order__cta {
+    background: #76F7F3;
+    color: #0F1628;
+}
+
+.app-theme #picks .order__cta:hover:not(:disabled) {
+    background: #A6FFFC;
+}
+
+/* =========================================================
+   OPAQUE CAPSULES
+   No background bleeding or refraction
+   ========================================================= */
+
+.app-theme .navbar .nb-links,
+.app-theme .navbar .nb-right,
+.app-theme .bottom-nav,
+.app-theme .bottom-search-bar,
+.app-theme .bottom-category-panel,
+.app-theme .bottom-more-panel,
+.app-theme .category-bar,
+.app-theme .sort-box,
+.app-theme .sort-capsule__shell,
+.app-theme .admin-navbar,
+.app-theme .toast,
+.app-theme .wishlist-button {
+
+    --g-ink: var(--capsule-text);
+
+    background: var(--capsule-bg) !important;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+
+    border: 1px solid var(--capsule-edge);
+
+    color: var(--capsule-text);
+
+    box-shadow: var(--capsule-shadow);
+}
+
+/* =========================================================
+   TOP NAVIGATION - SLIDING CAPSULE
+   ========================================================= */
+
+.app-theme .navbar .nb-lens,
+.app-theme .navbar[data-tone="dark"] .nb-lens {
+
+    background: var(--capsule-selected);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.16),
+        0 2px 7px rgba(0,0,0,.08);
+}
+
+.app-theme .navbar .nb-links a {
+    color: var(--capsule-text);
+    opacity: 1;
+}
+
+.app-theme .navbar .nb-links a.is-active {
+    color: var(--apple-blue);
+    font-weight: 700;
+}
+
+.app-theme .navbar .nb-icon {
+    color: var(--capsule-text);
+}
+
+.app-theme .navbar .nb-icon:hover {
+    background: var(--capsule-hover);
+    color: var(--apple-blue);
+}
+
+.app-theme .navbar .nb-cta {
+    background: var(--capsule-selected);
+    color: var(--apple-blue);
+}
+
+/* =========================================================
+   BOTTOM NAVIGATION - DRAGGABLE CAPSULE
+   ========================================================= */
+
+.app-theme .bottom-nav .bottom-nav-indicator,
+.app-theme .bottom-nav.nav-dragging .bottom-nav-indicator {
+
+    background: var(--capsule-selected);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    border-color: var(--capsule-edge);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.16),
+        0 3px 10px rgba(0,0,0,.10);
+
+    filter: none;
+}
+
+/* Remove excessive coloured prism reflections */
+
+.app-theme .bottom-nav-indicator::before,
+.app-theme .bottom-nav-indicator::after {
+    background: none;
+    opacity: 0;
+}
+
+.app-theme .bottom-nav-item {
+    color: var(--capsule-text);
+}
+
+.app-theme .bottom-nav-item.active,
+.app-theme .bottom-nav-item.active svg,
+.app-theme .bottom-nav-item.active span {
+
+    color: var(--apple-blue);
+
+    text-shadow: none;
+    filter: none;
+}
+
+.app-theme .bottom-nav-item.active svg {
+    stroke: var(--apple-blue);
+}
+
+.app-theme .bottom-nav-item:hover {
+    color: var(--apple-blue);
+}
+
+/* Search, cart, wishlist and category controls */
+
+.app-theme .bottom-more-panel button,
+.app-theme .bottom-search-bar input,
+.app-theme .bottom-search-bar > svg {
+    color: var(--capsule-text);
+}
+
+.app-theme .bottom-more-panel button:hover,
+.app-theme .bottom-category-list button:hover {
+    background: var(--capsule-hover);
+    color: var(--apple-blue);
+}
+
+.app-theme .bottom-category-list button.active,
+.app-theme .category-bar button.active {
+
+    background: var(--capsule-selected);
+
+    color: var(--apple-blue);
+
+    box-shadow: none;
+
+    opacity: 1;
+}
+
+.app-theme .category-bar button:hover {
+    background: var(--capsule-hover);
+}
+
+/* =========================================================
+   SORT CAPSULE
+   Preserve existing morphing animation and fixed layout
+   ========================================================= */
+
+.app-theme .sort-capsule {
+
+    --sort-bg: var(--capsule-bg);
+    --sort-text: var(--capsule-text);
+    --sort-border: var(--capsule-edge);
+    --sort-hover: var(--capsule-hover);
+    --sort-accent: var(--apple-blue);
+}
+
+/* =========================================================
+   FEATURED PRODUCT CONTROLS
+   ========================================================= */
+
+.app-theme #picks .pick.glass,
+.app-theme #picks .stepper.glass {
+
+    --g-ink: #F2F9FF;
+
+    background: #202D43;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    color: #F2F9FF;
+}
+
+.app-theme #picks .pick.is-on {
+
+    --g-ink: #0F1628;
+
+    background: #76F7F3;
+    color: #0F1628;
+
+    box-shadow: 0 0 0 2px #76F7F3;
+}
+
+/* =========================================================
+   SHOP AND CONTACT
+   ========================================================= */
+
+.app-theme .shop,
+.app-theme .contact {
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app-theme .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 16px 36px -18px rgba(15,22,40,.25);
+}
+
+.app-theme .wishlist-button[aria-pressed="true"] {
+    color: var(--apple-blue);
+}
+
+/* =========================================================
+   CHATBOT
+   ========================================================= */
+
+.app-theme .chatbot-window {
+
+    background: var(--card);
+    color: var(--text);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    border-color: var(--border);
+}
+
+.app-theme .chatbot-header,
+.app-theme .chatbot-input {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+.app-theme .chatbot-header h3,
+.app-theme .chatbot-header button {
+    color: var(--text);
+}
+
+.app-theme .chatbot-messages {
+    background: var(--bg);
+}
+
+.app-theme .chat-message.bot {
+    background: var(--surface-elevated);
+    color: var(--text);
+}
+
+.app-theme .chat-message.user {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.app-theme .chatbot-product-card {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+.app-theme .chatbot-product-name {
+    color: var(--primary);
+}
+
+.app-theme .chatbot-product-card p {
+    color: var(--text-secondary);
+}
+
+.app-theme .chatbot-input input,
+.app-theme .chatbot-input input:focus {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.app-theme .chatbot-input input::placeholder {
+    color: var(--color-text-tertiary);
+}
+
+.app-theme .chatbot-input button {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.app-theme .chatbot-input button:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+/* =========================================================
+   CART
+   ========================================================= */
+
+.app-theme .cart-summary {
+    background: var(--card);
+    border-color: var(--border);
+}
+
+.app-theme .cart-summary hr,
+.app-theme .summary-divider {
+    background: var(--border);
+    border-color: var(--border);
+}
+
+.app-theme .checkout-button {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.app-theme .checkout-button:hover {
+    background: var(--primary-hover);
+}
+
+/* =========================================================
+   AUTHENTICATION AND ADMIN PAGES
+   ========================================================= */
+
+.app-theme .login-page,
+.app-theme .auth-page,
+.app-theme .admin-dashboard,
+.app-theme .admin-products,
+.app-theme .add-product,
+.app-theme .edit-product,
+.app-theme .edit-product-loading {
+
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app-theme .login-card,
+.app-theme .auth-container,
+.app-theme .admin-card,
+.app-theme .admin-product-card,
+.app-theme .admin-products-empty,
+.app-theme .add-product-form,
+.app-theme .edit-product-form,
+.app-theme .delete-modal {
+
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.app-theme :is(
+    .login-page,
+    .auth-page,
+    .admin-dashboard,
+    .admin-products,
+    .add-product,
+    .edit-product
+) :is(h1,h2,h3,label) {
+    color: var(--text);
+}
+
+.app-theme :is(
+    .login-subtitle,
+    .auth-subtitle,
+    .signup-link,
+    .auth-switch,
+    .admin-card-description,
+    .admin-product-price,
+    .admin-product-count,
+    .admin-product-category
+) {
+    color: var(--text-secondary);
+}
+
+.app-theme .admin-card-title,
+.app-theme .signup-link a,
+.app-theme .auth-switch span {
+    color: var(--primary);
+}
+
+.app-theme :is(
+    .login-page,
+    .auth-page,
+    .admin-products,
+    .add-product,
+    .edit-product
+) :is(input,textarea,select) {
+
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.app-theme :is(
+    .login-button,
+    .auth-button,
+    .add-product-button,
+    .submit-product-button,
+    .update-product-button,
+    .admin-logout-button
+) {
+
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+.app-theme :is(
+    .login-button,
+    .auth-button,
+    .add-product-button,
+    .submit-product-button,
+    .update-product-button,
+    .admin-logout-button
+):hover {
+    background: var(--primary-hover);
+}
+
+.app-theme .admin-navbar-links a.active {
+    color: var(--apple-blue);
+}
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.app-theme button:focus-visible,
+.app-theme a:focus-visible,
+.app-theme input:focus-visible,
+.app-theme select:focus-visible {
+
+    outline: 2px solid var(--apple-blue);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #76F7F3;
+    color: #0F1628;
+}
+
+
+/* SHOPEASE FEATURED RESPONSIVE FIX START */
+
+.app-theme #picks .order__picks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-theme #picks .pick__price {
+    font-size: clamp(17px, 1.55vw, 28px);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.app-theme #picks .order__cta {
+    min-width: 0;
+}
+
+/* TABLETS AND SMALLER SCREENS */
+
+@media (max-width: 1100px) {
+
+    .app-theme #picks.scene--featured {
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .app-theme #picks .scene__sticky--split {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+
+        gap: 24px;
+
+        padding:
+            90px
+            5vw
+            calc(115px + env(safe-area-inset-bottom));
+
+        overflow: visible;
+    }
+
+    .app-theme #picks .feat__stage {
+        grid-column: 1;
+        grid-row: 1;
+
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .app-theme #picks .order {
+        grid-column: 1;
+        grid-row: 2;
+
+        width: 100%;
+        max-width: 760px;
+        justify-self: center;
+
+        gap: 18px;
+    }
+
+    .app-theme #picks .order__lead {
+        font-size: clamp(26px, 4vw, 38px);
+        line-height: 1.2;
+    }
+
+    .app-theme #picks .pick__price {
+        font-size: clamp(19px, 2.8vw, 28px);
+    }
+
+}
+
+/* MOBILE FEATURED PRODUCT SELECTION */
+
+@media (max-width: 640px) {
+
+    .app-theme #picks .scene__sticky--split {
+        padding:
+            80px
+            18px
+            calc(110px + env(safe-area-inset-bottom));
+
+        gap: 22px;
+    }
+
+    .app-theme #picks .order {
+        gap: 16px;
+    }
+
+    .app-theme #picks .order__lead {
+        font-size: clamp(24px, 6.5vw, 30px);
+        letter-spacing: -0.025em;
+        line-height: 1.2;
+    }
+
+    .app-theme #picks .order__picks {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .app-theme #picks .pick {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            max-content;
+
+        grid-template-rows: auto auto;
+
+        column-gap: 12px;
+        row-gap: 4px;
+
+        padding: 14px 16px;
+        border-radius: 16px;
+
+        min-width: 0;
+        width: 100%;
+    }
+
+    .app-theme #picks .pick__cat {
+        grid-column: 1;
+        grid-row: 1;
+
+        font-size: 9px;
+        letter-spacing: 0.05em;
+
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .app-theme #picks .pick__name {
+        grid-column: 1;
+        grid-row: 2;
+
+        display: block;
+
+        min-height: 0;
+        font-size: 13px;
+        line-height: 1.4;
+
+        overflow-wrap: anywhere;
+    }
+
+    .app-theme #picks .pick__price {
+        grid-column: 2;
+        grid-row: 1 / 3;
+
+        align-self: center;
+
+        margin: 0;
+
+        font-size: clamp(16px, 4.6vw, 20px);
+        white-space: nowrap;
+    }
+
+    .app-theme #picks .order__row {
+        display: grid;
+
+        grid-template-columns:
+            auto minmax(0, 1fr);
+
+        gap: 10px;
+    }
+
+    .app-theme #picks .stepper,
+    .app-theme #picks .order__cta {
+        height: 48px;
+    }
+
+    .app-theme #picks .stepper button {
+        width: 34px;
+        height: 44px;
+    }
+
+    .app-theme #picks .stepper output {
+        min-width: 28px;
+        font-size: 18px;
+    }
+
+    .app-theme #picks .order__cta {
+        font-size: 14px;
+    }
+}
+
+/* CENTER THE FLOATING BOTTOM NAVIGATION */
+
+@media (max-width: 820px) {
+
+    html .app-theme .bottom-nav-wrapper .bottom-nav {
+
+        position: fixed;
+
+        left: 0;
+        right: 0;
+
+        margin-inline: auto;
+
+        bottom: calc(12px + env(safe-area-inset-bottom));
+
+        width: min(560px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+
+        transform: translateY(0);
+    }
+
+    html.se-scrolling .app-theme
+    .bottom-nav-wrapper:not(:has(:focus-visible)):not(:has(
+        .category-panel-open,
+        .more-panel-open,
+        .bottom-search-open,
+        .nav-dragging
+    )) .bottom-nav {
+        transform: translateY(130px);
+    }
+
+    .app-theme .bottom-nav-item {
+        min-width: 0;
+    }
+
+    .app-theme .bottom-nav-item span {
+        font-size: clamp(9px, 2.5vw, 11px);
+    }
+}
+
+/* SHOPEASE FEATURED RESPONSIVE FIX END */
+
+
+/* SHOPEASE V2 SMOOTH CART START */
+
+.app-theme .cart-page {
+    width: 100%;
+    max-width: 1200px;
+    min-width: 0;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 24px clamp(16px, 4vw, 48px) 140px;
+    box-sizing: border-box;
+    background: transparent;
+    color: var(--text);
+}
+
+.app-theme .cart-page .back-button {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.app-theme .cart-page .back-button:hover {
+    color: var(--primary);
+}
+
+.app-theme .cart-page .cart-title {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.1;
+    margin: 0 0 38px;
+    color: var(--text);
+    letter-spacing: -0.04em;
+}
+
+.app-theme .cart-page .cart-products {
+    width: 100%;
+    min-width: 0;
+}
+
+/* PRODUCT ROW */
+
+.app-theme .cart-page .cart-item {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    min-width: 0;
+    padding: 28px 0;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+}
+
+/* PRODUCT IMAGE */
+
+.app-theme .cart-page .cart-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 12px;
+    background: var(--surface);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.app-theme .cart-page .cart-image img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    transition: transform .4s ease;
+}
+
+.app-theme .cart-page .cart-item:hover .cart-image img {
+    transform: scale(1.04);
+}
+
+/* PRODUCT INFORMATION */
+
+.app-theme .cart-page .cart-info {
+    min-width: 0;
+    gap: 10px;
+    color: var(--text);
+}
+
+.app-theme .cart-page .cart-info h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(18px, 2vw, 25px);
+    font-family: var(--font-family, system-ui, sans-serif);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+}
+
+.app-theme .cart-page .cart-info .rating {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.app-theme .cart-page .cart-info .price {
+    color: var(--primary);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 650;
+    margin: 0;
+    letter-spacing: -0.03em;
+}
+
+/* QUANTITY CONTROLS */
+
+.app-theme .cart-page .cart-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+.app-theme .cart-page .quantity-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 5px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+
+.app-theme .cart-page .quantity-box button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    padding: 0;
+    background: transparent;
+    color: var(--primary);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.app-theme .cart-page .quantity-box button:hover {
+    background: var(--surface-elevated);
+    transform: none;
+}
+
+.app-theme .cart-page .quantity-box button:active {
+    transform: scale(.9);
+}
+
+.app-theme .cart-page .quantity-box span {
+    min-width: 24px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* REMOVE BUTTON */
+
+.app-theme .cart-page .remove-button {
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    padding: 4px 8px;
+}
+
+.app-theme .cart-page .remove-button:hover {
+    color: #ff453a;
+}
+
+/* ORDER SUMMARY */
+
+.app-theme .cart-page .cart-summary {
+    width: 100%;
+    min-width: 0;
+    margin: 32px 0 0;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.app-theme .cart-page .summary-row {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.app-theme .cart-page .summary-row span:last-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.app-theme .cart-page .summary-divider {
+    background: var(--border);
+}
+
+.app-theme .cart-page .total-row,
+.app-theme .cart-page .checkout-section {
+    color: var(--text);
+}
+
+.app-theme .cart-page .checkout-button {
+    min-height: 48px;
+    color: var(--on-primary);
+    background: var(--primary);
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+        background .25s ease,
+        transform .25s ease;
+}
+
+.app-theme .cart-page .checkout-button:hover {
+    background: var(--primary-hover);
+}
+
+.app-theme .cart-page .empty-cart h2 {
+    color: var(--text);
+}
+
+.app-theme .cart-page .empty-cart p {
+    color: var(--text-secondary);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .app-theme .cart-page .cart-item {
+        grid-template-columns: 130px minmax(0, 1fr) auto;
+        gap: 20px;
+        padding: 24px 0;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+
+    .app-theme .cart-page {
+        padding: 16px 16px 120px;
+    }
+
+    .app-theme .cart-page .cart-title {
+        font-size: 36px;
+        margin-bottom: 24px;
+    }
+
+    .app-theme .cart-page .cart-item {
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 12px 16px;
+        padding: 20px 0;
+    }
+
+    .app-theme .cart-page .cart-image {
+        border-radius: 16px;
+        padding: 8px;
+    }
+
+    .app-theme .cart-page .cart-info h2 {
+        font-size: 17px;
+    }
+
+    .app-theme .cart-page .cart-info .price {
+        font-size: 20px;
+    }
+
+    .app-theme .cart-page .cart-info .rating {
+        font-size: 12px;
+    }
+
+    .app-theme .cart-page .cart-actions {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+    }
+
+    .app-theme .cart-page .total-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .app-theme .cart-page .checkout-section {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        width: 100%;
+        margin: 0;
+    }
+
+    .app-theme .cart-page .checkout-section span {
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .app-theme .cart-page .checkout-button {
+        width: 100%;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .app-theme .cart-page *,
+    .app-theme .cart-page *::before,
+    .app-theme .cart-page *::after {
+        transition: none !important;
+    }
+
+}
+
+/* SHOPEASE V2 SMOOTH CART END */
+
+
+/* SHOPEASE PAGE BACK NAVIGATION START */
+
+/* Remove unnecessary top navbar spacing. */
+
+.app-theme.route-page:has(> .page-back-slot) {
+    padding-top: 0;
+}
+
+/* Transparent space containing only the back icon. */
+
+.app-theme .page-back-slot {
+    position: relative;
+    z-index: 50;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 68px;
+    padding: 16px clamp(16px, 4vw, 48px) 4px;
+
+    background: transparent;
+}
+
+/* Liquid glass circle */
+
+.app-theme .page-glass-back {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, .9),
+        rgba(255, 255, 255, .35)
+    );
+
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+    box-shadow:
+        0 8px 24px rgba(15, 22, 40, .10),
+        inset 0 1px 1px rgba(255, 255, 255, .95),
+        inset 0 -1px 2px rgba(19, 69, 142, .08);
+
+    color: var(--primary);
+    cursor: pointer;
+
+    transition:
+        transform .32s cubic-bezier(.2,.7,.3,1),
+        box-shadow .3s ease,
+        border-color .3s ease,
+        background .3s ease;
+}
+
+/* Inner glass highlight */
+
+.app-theme .page-glass-back::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, .22),
+        transparent 65%
+    );
+
+    pointer-events: none;
+}
+
+/* Dark mode */
+
+.app-theme.dark .page-glass-back {
+    background: linear-gradient(
+        145deg,
+        rgba(80, 103, 127, .60),
+        rgba(28, 41, 63, .70)
+    );
+
+    color: var(--primary);
+
+    border-color: rgba(179, 197, 217, .28);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, .22),
+        inset 0 1px 1px rgba(255, 255, 255, .18),
+        inset 0 -1px 2px rgba(0, 0, 0, .20);
+}
+
+/* Smooth interaction */
+
+@media (hover: hover) {
+    .app-theme .page-glass-back:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary);
+    }
+
+    .app-theme .page-glass-back:hover svg {
+        transform: translateX(-2px);
+    }
+}
+
+.app-theme .page-glass-back svg {
+    transition: transform .3s ease;
+}
+
+.app-theme .page-glass-back:active {
+    transform: scale(.92);
+}
+
+.app-theme .page-glass-back:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* ADMIN HEADER DESCRIPTION */
+
+.app-theme .admin-dashboard > p {
+    color: var(--text-secondary);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .app-theme .page-back-slot {
+        min-height: 62px;
+        padding: 12px 16px 4px;
+    }
+
+    .app-theme .page-glass-back {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .app-theme .page-glass-back,
+    .app-theme .page-glass-back svg {
+        transition: none;
+    }
+}
+
+/* SHOPEASE PAGE BACK NAVIGATION END */
+
+
+/* SHOPEASE COMPACT DOCK START */
+
+/* Main floating capsule */
+
+html .app-theme .bottom-nav-wrapper .bottom-nav {
+
+    --nav-padding: 6px;
+
+    width: min(510px, calc(100% - 40px)) !important;
+    height: 66px !important;
+
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+
+    padding: var(--nav-padding) !important;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    border-radius: 999px !important;
+    box-sizing: border-box;
+
+    box-shadow:
+        0 8px 28px rgba(15,22,40,.12),
+        inset 0 1px 1px rgba(255,255,255,.18);
+}
+
+/* Navigation items */
+
+html .app-theme .bottom-nav .bottom-nav-item {
+
+    min-width: 0;
+    height: 52px !important;
+
+    padding: 0;
+    gap: 4px;
+
+    border-radius: 999px;
+}
+
+html .app-theme .bottom-nav-item svg {
+
+    width: 22px;
+    height: 22px;
+
+    stroke-width: 1.9;
+}
+
+html .app-theme .bottom-nav-item span {
+
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+html .app-theme .bottom-nav-item.active {
+    transform: none;
+}
+
+html .app-theme .bottom-nav-item.active svg {
+    stroke-width: 2.3;
+}
+
+html .app-theme .bottom-nav-item.active span {
+    font-weight: 650;
+}
+
+/* Sliding inner capsule */
+
+html .app-theme .bottom-nav .bottom-nav-indicator {
+
+    top: var(--nav-padding) !important;
+    left: var(--nav-padding) !important;
+
+    width: calc((100% - 2 * var(--nav-padding)) / 5) !important;
+
+    height: 52px !important;
+
+    border-radius: 999px !important;
+}
+
+/* Preserve the draggable capsule */
+
+html .app-theme .bottom-nav.nav-dragging .bottom-nav-indicator {
+
+    top: 4px !important;
+    height: 56px !important;
+}
+
+/* Match Search and More capsules */
+
+html .app-theme .bottom-nav-wrapper .bottom-search-bar,
+html .app-theme .bottom-nav-wrapper .bottom-more-panel {
+
+    width: min(510px, calc(100% - 40px)) !important;
+    height: 66px !important;
+
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+
+    border-radius: 999px !important;
+}
+
+html .app-theme .bottom-more-panel button {
+    height: 52px;
+    border-radius: 999px;
+}
+
+html .app-theme .bottom-category-panel {
+
+    width: min(510px, calc(100% - 40px));
+
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+
+    border-radius: 30px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    html .app-theme .bottom-nav-wrapper .bottom-nav {
+
+        --nav-padding: 5px;
+
+        width: min(460px, calc(100% - 36px)) !important;
+        height: 62px !important;
+
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html .app-theme .bottom-nav .bottom-nav-item,
+    html .app-theme .bottom-nav .bottom-nav-indicator {
+        height: 50px !important;
+    }
+
+    html .app-theme .bottom-nav.nav-dragging .bottom-nav-indicator {
+        top: 3px !important;
+        height: 54px !important;
+    }
+
+    html .app-theme .bottom-nav-item svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    html .app-theme .bottom-nav-wrapper .bottom-search-bar,
+    html .app-theme .bottom-nav-wrapper .bottom-more-panel {
+
+        width: min(460px, calc(100% - 36px)) !important;
+        height: 62px !important;
+
+        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html .app-theme .bottom-more-panel button {
+        height: 50px;
+    }
+
+    html .app-theme .bottom-category-panel {
+
+        width: min(460px, calc(100% - 36px));
+
+        bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    html .app-theme .bottom-nav-wrapper .bottom-nav {
+
+        --nav-padding: 4px;
+
+        width: min(390px, calc(100% - 28px)) !important;
+        height: 58px !important;
+
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html .app-theme .bottom-nav .bottom-nav-item {
+
+        height: 48px !important;
+        gap: 3px;
+    }
+
+    html .app-theme .bottom-nav-item svg {
+
+        width: 20px;
+        height: 20px;
+    }
+
+    html .app-theme .bottom-nav-item span {
+
+        font-size: 10px;
+        letter-spacing: -.12px;
+    }
+
+    html .app-theme .bottom-nav .bottom-nav-indicator {
+
+        height: 48px !important;
+
+        border-radius: 999px !important;
+    }
+
+    html .app-theme .bottom-nav.nav-dragging .bottom-nav-indicator {
+
+        top: 2px !important;
+        height: 52px !important;
+    }
+
+    html .app-theme .bottom-nav-wrapper .bottom-search-bar,
+    html .app-theme .bottom-nav-wrapper .bottom-more-panel {
+
+        width: min(390px, calc(100% - 28px)) !important;
+        height: 58px !important;
+
+        bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+
+        border-radius: 999px !important;
+    }
+
+    html .app-theme .bottom-more-panel {
+
+        padding: 4px;
+        gap: 6px;
+    }
+
+    html .app-theme .bottom-more-panel button {
+        height: 48px;
+    }
+
+    html .app-theme .bottom-more-panel button svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    html .app-theme .bottom-search-bar {
+        padding: 0 16px;
+    }
+
+    html .app-theme .bottom-category-panel {
+
+        width: min(390px, calc(100% - 28px));
+
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+
+        border-radius: 28px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 360px) {
+
+    html .app-theme .bottom-nav-item span {
+        font-size: 9px;
+    }
+}
+
+/* SHOPEASE COMPACT DOCK END */
+
+
+/* SHOPEASE RESPONSIVE DOCK START */
+
+/* ========================================
+   VIEWPORT-CENTRED BOTTOM NAVIGATION
+   ======================================== */
+
+html body .app-theme .bottom-nav-wrapper .bottom-nav,
+html body .app-theme .bottom-nav-wrapper .bottom-search-bar,
+html body .app-theme .bottom-nav-wrapper .bottom-more-panel,
+html body .app-theme .bottom-nav-wrapper .bottom-category-panel {
+    position: fixed !important;
+
+    left: 0 !important;
+    right: 0 !important;
+
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    box-sizing: border-box !important;
+
+    max-width: calc(100vw - 28px) !important;
+}
+
+/* Do not depend on horizontal transforms for centring */
+
+html body .app-theme .bottom-nav-wrapper .bottom-nav {
+    transform: none !important;
+    border-radius: 999px !important;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+
+/* Preserve the scroll-hide animation */
+
+html.se-scrolling body .app-theme
+.bottom-nav-wrapper:not(:has(:focus-visible)):not(:has(
+    .category-panel-open,
+    .more-panel-open,
+    .bottom-search-open,
+    .nav-dragging
+)) .bottom-nav {
+    transform: translateY(130px) !important;
+}
+
+/* Search animation */
+
+html body .app-theme .bottom-nav-wrapper .bottom-search-bar {
+    transform: scaleX(.35) !important;
+    border-radius: 999px !important;
+}
+
+html body .app-theme .bottom-nav-wrapper
+.bottom-search-bar.bottom-search-open {
+    transform: scaleX(1) !important;
+}
+
+/* More animation */
+
+html body .app-theme .bottom-nav-wrapper .bottom-more-panel {
+    transform: scaleX(.25) !important;
+    border-radius: 999px !important;
+}
+
+html body .app-theme .bottom-nav-wrapper
+.bottom-more-panel.more-panel-open {
+    transform: scaleX(1) !important;
+}
+
+/* Category animation */
+
+html body .app-theme .bottom-nav-wrapper .bottom-category-panel {
+    transform: translateY(20px) scale(.96) !important;
+}
+
+html body .app-theme .bottom-nav-wrapper
+.bottom-category-panel.category-panel-open {
+    transform: translateY(0) scale(1) !important;
+}
+
+/* ========================================
+   TABLETS
+   ======================================== */
+
+@media (max-width: 820px) {
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav,
+    html body .app-theme .bottom-nav-wrapper .bottom-search-bar,
+    html body .app-theme .bottom-nav-wrapper .bottom-more-panel {
+        width: min(460px, calc(100vw - 28px)) !important;
+        height: 62px !important;
+
+        bottom: max(14px, env(safe-area-inset-bottom)) !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav {
+        --nav-padding: 5px;
+        padding: var(--nav-padding) !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-item {
+        min-width: 0;
+        height: 50px !important;
+        gap: 3px;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-indicator {
+        top: var(--nav-padding) !important;
+        left: var(--nav-padding) !important;
+
+        width: calc((100% - 2 * var(--nav-padding)) / 5) !important;
+        height: 50px !important;
+
+        border-radius: 999px !important;
+    }
+
+    /* Compact top action island */
+
+    html body .app-theme .navbar {
+        width: calc(100vw - 24px) !important;
+
+        left: 0 !important;
+        right: 0 !important;
+
+        margin-inline: auto !important;
+
+        grid-template-columns: minmax(0, 1fr) auto !important;
+    }
+
+    html body .app-theme .navbar .nb-right {
+        width: fit-content !important;
+        min-width: 0 !important;
+        height: 44px !important;
+
+        padding: 3px 4px !important;
+        gap: 1px !important;
+
+        border-radius: 999px !important;
+    }
+
+    html body .app-theme .navbar .nb-icon {
+        display: grid !important;
+        place-items: center;
+
+        width: 35px !important;
+        height: 35px !important;
+
+        padding: 0 !important;
+        flex-shrink: 0;
+    }
+
+    html body .app-theme .navbar .nb-icon svg {
+        width: 19px !important;
+        height: 19px !important;
+    }
+
+    html body .app-theme .navbar .nb-cta {
+        height: 34px !important;
+
+        padding: 0 8px !important;
+        margin-left: 1px !important;
+        gap: 5px !important;
+
+        border-radius: 999px !important;
+    }
+
+    html body .app-theme .navbar .nb-cta svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    html body .app-theme .navbar .nb-cta b {
+        min-width: 18px !important;
+        height: 18px !important;
+
+        padding: 0 4px !important;
+
+        font-size: 10px !important;
+    }
+}
+
+/* ========================================
+   MOBILE PHONES
+   ======================================== */
+
+@media (max-width: 480px) {
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav,
+    html body .app-theme .bottom-nav-wrapper .bottom-search-bar,
+    html body .app-theme .bottom-nav-wrapper .bottom-more-panel {
+        width: min(390px, calc(100vw - 28px)) !important;
+
+        height: 58px !important;
+
+        bottom: max(12px, env(safe-area-inset-bottom)) !important;
+
+        border-radius: 999px !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav {
+        --nav-padding: 4px;
+
+        padding: var(--nav-padding) !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-item {
+        height: 48px !important;
+        gap: 3px;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-item svg {
+        width: 20px !important;
+        height: 20px !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-item span {
+        font-size: 10px !important;
+        white-space: nowrap;
+        line-height: 1.1;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-nav-indicator {
+        top: 4px !important;
+        left: 4px !important;
+
+        width: calc((100% - 8px) / 5) !important;
+        height: 48px !important;
+
+        border-radius: 999px !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper
+    .bottom-nav.nav-dragging .bottom-nav-indicator {
+        height: 48px !important;
+    }
+
+    html body .app-theme .bottom-nav-wrapper .bottom-category-panel {
+        width: min(390px, calc(100vw - 28px)) !important;
+
+        bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+
+        border-radius: 26px !important;
+    }
+
+    html body .app-theme .bottom-more-panel button {
+        height: 48px !important;
+        border-radius: 999px !important;
+    }
+}
+
+/* VERY SMALL MOBILE SCREENS */
+
+@media (max-width: 360px) {
+
+    html body .app-theme .bottom-nav-item span {
+        font-size: 9px !important;
+    }
+
+    html body .app-theme .navbar .nb-icon {
+        width: 32px !important;
+    }
+}
+
+/* SHOPEASE RESPONSIVE DOCK END */

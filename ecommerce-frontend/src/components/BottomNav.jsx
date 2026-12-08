@@ -11,18 +11,22 @@ import {
     X
 } from "lucide-react";
 
-import { useNavigate } from "react-router-dom";
+import {
+    useLocation,
+    useNavigate
+} from "react-router-dom";
+
+import { useSmooth } from "../lib/smoothContext";
 import "../styles/BottomNav.css";
 
 function BottomNav({
-    categories,
-    category,
-    setCategory,
     search,
     setSearch,
     chatOpen
 }) {
     const navigate = useNavigate();
+    const smooth = useSmooth();
+    const location = useLocation();
 
     /* STATE */
 
@@ -30,8 +34,6 @@ function BottomNav({
     const [searchOpen, setSearchOpen] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
-
-    const categoryOpen = activeTab === "categories";
 
     /* REFS */
 
@@ -50,6 +52,19 @@ function BottomNav({
         "search",
         "more"
     ];
+
+    /* ACTIVE TAB FROM URL */
+
+    const [previousPath, setPreviousPath] =
+        useState(location.pathname);
+
+    if (previousPath !== location.pathname) {
+        setPreviousPath(location.pathname);
+
+        if (location.pathname === "/home") {
+            setActiveTab("home");
+        }
+    }
 
     /* SEARCH AUTO FOCUS */
 
@@ -82,7 +97,10 @@ function BottomNav({
             }
         };
 
-        document.addEventListener("pointerdown", handleOutsideClick);
+        document.addEventListener(
+            "pointerdown",
+            handleOutsideClick
+        );
 
         return () => {
             document.removeEventListener(
@@ -113,7 +131,9 @@ function BottomNav({
         setMoreOpen((previous) => {
             const nextState = !previous;
 
-            setActiveTab(nextState ? "more" : "home");
+            setActiveTab(
+                nextState ? "more" : "home"
+            );
 
             return nextState;
         });
@@ -133,14 +153,9 @@ function BottomNav({
     const handleCategories = () => {
         setSearchOpen(false);
         setMoreOpen(false);
+        setActiveTab("categories");
 
-        setActiveTab((previous) =>
-            previous === "categories" ? "home" : "categories"
-        );
-    };
-
-    const closeCategories = () => {
-        setActiveTab("home");
+        smooth.scrollTo("#shop");
     };
 
     /* OFFER */
@@ -185,16 +200,28 @@ function BottomNav({
     const getTabFromPointer = (clientX) => {
         if (!navRef.current) return 0;
 
-        const navRect = navRef.current.getBoundingClientRect();
-        const padding = 7;
-        const usableWidth = navRect.width - padding * 2;
-        const itemWidth = usableWidth / tabs.length;
+        const navRect =
+            navRef.current.getBoundingClientRect();
 
-        const pointerX = clientX - navRect.left - padding;
+        const padding = navRef.current.clientLeft + parseFloat(getComputedStyle(navRef.current).paddingLeft);
 
-        let index = Math.floor(pointerX / itemWidth);
+        const usableWidth =
+            navRect.width - padding * 2;
 
-        index = Math.max(0, Math.min(tabs.length - 1, index));
+        const itemWidth =
+            usableWidth / tabs.length;
+
+        const pointerX =
+            clientX - navRect.left - padding;
+
+        let index = Math.floor(
+            pointerX / itemWidth
+        );
+
+        index = Math.max(
+            0,
+            Math.min(tabs.length - 1, index)
+        );
 
         return index;
     };
@@ -263,35 +290,55 @@ function BottomNav({
 
         event.preventDefault();
 
-        const navRect = navRef.current.getBoundingClientRect();
-        const indicator = indicatorRef.current;
-        const indicatorWidth = indicator.offsetWidth;
+        const navRect =
+            navRef.current.getBoundingClientRect();
 
-        const padding = 7;
+        const indicator = indicatorRef.current;
+
+        const indicatorWidth =
+            indicator.offsetWidth;
+
+        const padding = navRef.current.clientLeft + parseFloat(getComputedStyle(navRef.current).paddingLeft);
+
         const minX = padding;
-        const maxX = navRect.width - indicatorWidth - padding;
+
+        const maxX =
+            navRect.width -
+            indicatorWidth -
+            padding;
 
         let x =
             event.clientX -
             navRect.left -
             indicatorWidth / 2;
 
-        x = Math.max(minX, Math.min(maxX, x));
+        x = Math.max(
+            minX,
+            Math.min(maxX, x)
+        );
 
         indicator.style.setProperty(
             "--drag-x",
             `${x - padding}px`
         );
 
-        const glassCenter = x + indicatorWidth / 2;
-        const usableWidth = navRect.width - padding * 2;
-        const itemWidth = usableWidth / tabs.length;
+        const glassCenter =
+            x + indicatorWidth / 2;
+
+        const usableWidth =
+            navRect.width - padding * 2;
+
+        const itemWidth =
+            usableWidth / tabs.length;
 
         let index = Math.floor(
             (glassCenter - padding) / itemWidth
         );
 
-        index = Math.max(0, Math.min(tabs.length - 1, index));
+        index = Math.max(
+            0,
+            Math.min(tabs.length - 1, index)
+        );
 
         setActiveTab(tabs[index]);
     };
@@ -311,7 +358,9 @@ function BottomNav({
         dragStartRef.current = null;
 
         try {
-            drag.target.releasePointerCapture(event.pointerId);
+            drag.target.releasePointerCapture(
+                event.pointerId
+            );
         } catch {
             // Already released.
         }
@@ -324,12 +373,16 @@ function BottomNav({
             didDragRef.current = true;
         }
 
-        const selectedIndex = getTabFromPointer(event.clientX);
+        const selectedIndex =
+            getTabFromPointer(event.clientX);
+
         const selectedTab = tabs[selectedIndex];
 
         setIsDragging(false);
 
-        indicatorRef.current?.style.removeProperty("--drag-x");
+        indicatorRef.current?.style.removeProperty(
+            "--drag-x"
+        );
 
         selectTab(selectedTab);
     };
@@ -351,10 +404,14 @@ function BottomNav({
         setIsDragging(false);
         setActiveTab(drag.startTab);
 
-        indicatorRef.current?.style.removeProperty("--drag-x");
+        indicatorRef.current?.style.removeProperty(
+            "--drag-x"
+        );
 
         try {
-            drag.target.releasePointerCapture(event.pointerId);
+            drag.target.releasePointerCapture(
+                event.pointerId
+            );
         } catch {
             // Already released.
         }
@@ -362,12 +419,7 @@ function BottomNav({
 
     /* CATEGORY SELECTION */
 
-    const handleCategorySelect = (value) => {
-        setCategory(value);
-        setMoreOpen(false);
-        setSearchOpen(false);
-        setActiveTab("home");
-    };
+
 
     /* RENDER */
 
@@ -377,53 +429,14 @@ function BottomNav({
                 chatOpen ? "bottom-nav-wrapper-hidden" : ""
             }`}
         >
-            {/* HORIZONTAL CATEGORY BAR */}
-
-            <div
-                className={`bottom-category-panel ${
-                    categoryOpen ? "category-panel-open" : ""
-                }`}
-                aria-hidden={!categoryOpen}
-            >
-                <div className="bottom-category-list">
-                    <button
-                        tabIndex={categoryOpen ? 0 : -1}
-                        className={category === "all" ? "active" : ""}
-                        onClick={() => handleCategorySelect("all")}
-                    >
-                        All
-                    </button>
-
-                    {categories.map((item) => (
-                        <button
-                            key={item}
-                            tabIndex={categoryOpen ? 0 : -1}
-                            className={
-                                category === item ? "active" : ""
-                            }
-                            onClick={() => handleCategorySelect(item)}
-                        >
-                            {item}
-                        </button>
-                    ))}
-                </div>
-
-                <button
-                    className="bottom-category-close"
-                    onClick={closeCategories}
-                    tabIndex={categoryOpen ? 0 : -1}
-                    aria-label="Close categories"
-                >
-                    <X size={21} />
-                </button>
-            </div>
 
             {/* MORE PANEL */}
 
             <div
-                className={`bottom-more-panel ${
-                    moreOpen ? "more-panel-open" : ""
-                }`}
+                className={`
+                    bottom-more-panel
+                    ${moreOpen ? "more-panel-open" : ""}
+                `}
             >
                 <button
                     onClick={() => {
@@ -455,9 +468,14 @@ function BottomNav({
             {/* SEARCH BAR */}
 
             <div
-                className={`bottom-search-bar ${
-                    searchOpen ? "bottom-search-open" : ""
-                }`}
+                className={`
+                    bottom-search-bar
+                    ${
+                        searchOpen
+                            ? "bottom-search-open"
+                            : ""
+                    }
+                `}
             >
                 <Search size={21} />
 
@@ -466,7 +484,9 @@ function BottomNav({
                     type="text"
                     placeholder="Search products..."
                     value={search}
-                    onChange={(event) => setSearch(event.target.value)}
+                    onChange={(event) =>
+                        setSearch(event.target.value)
+                    }
                 />
 
                 <button
@@ -498,61 +518,75 @@ function BottomNav({
                     }
                 }}
             >
+
+                {/* LIQUID GLASS INDICATOR */}
+
                 <div
                     ref={indicatorRef}
                     className="bottom-nav-indicator"
                     aria-hidden="true"
                 />
 
+                {/* OFFER */}
+
                 <button
                     className={`bottom-nav-item ${
                         activeTab === "offer" ? "active" : ""
                     }`}
-                    onClick={handleOffer}
+                    onClick={() => handleOffer()}
                 >
                     <Tag size={24} />
                     <span>Offer</span>
                 </button>
 
+                {/* CATEGORIES */}
+
                 <button
                     className={`bottom-nav-item ${
                         activeTab === "categories" ? "active" : ""
                     }`}
-                    onClick={handleCategories}
+                    onClick={() => handleCategories()}
                 >
                     <LayoutGrid size={24} />
                     <span>Categories</span>
                 </button>
 
+                {/* HOME */}
+
                 <button
                     className={`bottom-nav-item ${
                         activeTab === "home" ? "active" : ""
                     }`}
-                    onClick={handleHome}
+                    onClick={() => handleHome()}
                 >
                     <HomeIcon size={24} />
                     <span>Home</span>
                 </button>
 
+                {/* SEARCH */}
+
                 <button
                     className={`bottom-nav-item ${
                         activeTab === "search" ? "active" : ""
                     }`}
-                    onClick={handleSearch}
+                    onClick={() => handleSearch()}
                 >
                     <Search size={24} />
                     <span>Search</span>
                 </button>
 
+                {/* MORE */}
+
                 <button
                     className={`bottom-nav-item ${
                         activeTab === "more" ? "active" : ""
                     }`}
-                    onClick={handleMore}
+                    onClick={() => handleMore()}
                 >
                     <MoreHorizontal size={24} />
                     <span>More</span>
                 </button>
+
             </nav>
         </div>
     );

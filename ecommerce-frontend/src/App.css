@@ -9,16 +9,16 @@
 .light {
     color-scheme: light;
 
-    --bg: #f5f5f7;
-    --card: #ffffff;
-    --surface: #f5f5f7;
-    --surface-elevated: #ffffff;
+    --bg: #EFF7FA;
+    --card: #FFFFFF;
+    --surface: #EFF7FA;
+    --surface-elevated: #FFFFFF;
 
-    --text: #1d1d1f;
-    --text-secondary: #6e6e73;
+    --text: #0F1628;
+    --text-secondary: #50677F;
 
-    --primary: #0071e3;
-    --primary-hover: #0077ed;
+    --primary: #13458E;
+    --primary-hover: #103873;
 
     --border: #d2d2d7;
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
@@ -29,16 +29,16 @@
 .dark {
     color-scheme: dark;
 
-    --bg: #1c1c1e;
-    --card: #2c2c2e;
-    --surface: #242426;
+    --bg: #0F1628;
+    --card: #1C293F;
+    --surface: #1C293F;
     --surface-elevated: #3a3a3c;
 
-    --text: #f5f5f7;
-    --text-secondary: #a1a1a6;
+    --text: #EFF7FA;
+    --text-secondary: #B3C5D9;
 
-    --primary: #0a84ff;
-    --primary-hover: #409cff;
+    --primary: #13458E;
+    --primary-hover: #A6FFFC;
 
     --border: #424245;
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.20);
@@ -62,7 +62,7 @@ html {
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-family, 'Manrope', system-ui, sans-serif);
 
     background: var(--bg);
     color: var(--text);
@@ -104,4 +104,26 @@ a {
     transition:
         background 0.35s ease,
         color 0.35s ease;
+}
+
+
+/* =========================================================
+   APPLICATION THEME AND ROUTE LAYOUT
+   ========================================================= */
+
+.app-theme {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .35s ease, color .35s ease;
+}
+
+.route-page {
+    padding-top: 92px;
+}
+
+@media (max-width: 820px) {
+    .route-page {
+        padding-top: 78px;
+    }
 }

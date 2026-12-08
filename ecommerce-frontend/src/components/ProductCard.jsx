@@ -1,93 +1,124 @@
 
 import { useNavigate } from "react-router-dom";
+import { Heart, Star } from "lucide-react";
 import "./ProductCard.css";
 
+/* each category gets its own backdrop colour */
+const TINTS = {
+    smartphones: "#DFEAF8",
+    laptops: "#E5EDF6",
+    "mens-shirts": "#DCECF3",
+    "womens-dresses": "#D5F3F1",
+    beauty: "#E1E8F8",
+    fragrances: "#DDE5F1",
+    furniture: "#DCE9EF",
+    groceries: "#E0F2F0"
+};
+
 function ProductCard(props) {
+
     const navigate = useNavigate();
-    const product = props.product;
+
+    const stock = Number(props.product.stock) || 0;
+    const inStock = stock > 0;
 
     const isWishlisted =
-        props.wishlist?.some(
-            item => item._id === product._id
-        ) || false;
+    props.wishlist?.some(
+        item => item._id === props.product._id
+    ) || false;
 
     return (
+
         <div
             className="product-card"
-            onClick={() => navigate(`/product/${product._id}`)}
+            onClick={() => navigate(`/product/${props.product._id}`)}
         >
-            <div className="product-image">
+
+            <div
+                className="product-image"
+                style={{ "--tint": TINTS[props.product.category] || "#E4EDF5" }}
+            >
+
+                <button
+                    className="wishlist-button glass"
+                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
+                    aria-pressed={isWishlisted}
+                    onClick={(e) => {
+
+                        e.stopPropagation();
+
+                        props.toggleWishlist(props.product);
+
+                    }}
+                >
+
+                    <Heart
+                        size={20}
+                        strokeWidth={2}
+                        fill={isWishlisted ? "currentColor" : "none"}
+                    />
+
+                </button>
+
                 <img
-                    src={product.image}
-                    alt={product.name}
+                    src={props.product.image}
+                    alt={props.product.name}
                     loading="lazy"
                 />
 
-                <button
-                    className={`wishlist-button ${isWishlisted ? "active" : ""}`}
-                    aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        props.toggleWishlist(product);
-                    }}
-                >
-                    {isWishlisted ? "♥" : "♡"}
-                </button>
             </div>
 
             <div className="product-info">
 
                 <p className="product-brand">
-                    {product.brand || product.category}
+                    {props.product.brand}
                 </p>
 
-                <div className="product-title-row">
-                    <h3>{product.name}</h3>
+                <h3>
+                    {props.product.name}
+                </h3>
 
-                    <div className="product-rating">
-                        <span>★</span>
-                        {Number(product.rating || 0).toFixed(1)}
-                    </div>
-                </div>
+                <p className="product-rating">
+                    <Star size={15} fill="currentColor" strokeWidth={0} />
+                    {props.product.rating}
+                </p>
 
-                <div className="product-price-row">
-                    <h2 className="product-price">
-                        ₹{Number(product.price).toLocaleString("en-IN")}
-                    </h2>
+                <h2 className="product-price">
+                    ₹{props.product.price}
+                </h2>
 
-                    <span className="product-stock">
-                        {product.stock > 0
-                            ? "In Stock"
-                            : "Out of Stock"}
-                    </span>
-                </div>
-
-                <div className="product-actions">
-                    <span
-                        className="view-details"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            navigate(`/product/${product._id}`);
-                        }}
-                    >
-                        View Details ↗
-                    </span>
-
-                    <button
-                        className="add-button"
-                        disabled={product.stock <= 0}
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            props.addToCart(product);
-                        }}
-                    >
-                        Add +
-                    </button>
-                </div>
+                <p className="product-stock">
+                    {!inStock
+                        ? "Out of stock"
+                        : stock <= 10
+                            ? `Only ${stock} left`
+                            : "In stock"}
+                </p>
 
             </div>
+
+            <button
+                className="add-button"
+                disabled={!inStock}
+                onClick={(e) => {
+
+                    e.stopPropagation();
+
+                    if (inStock) {
+                        props.addToCart(props.product);
+                    }
+
+                }}
+            >
+
+                {inStock ? "Add to bag" : "Out of stock"}
+
+            </button>
+
         </div>
+
     );
+
 }
 
 export default ProductCard;

@@ -1,0 +1,188 @@
+/* V2: one continuous product journey. Scoped to the three existing scenes. */
+.depth-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+}
+.depth-world {
+    position: absolute;
+    width: 760px;
+    height: 440px;
+    top: 0;
+    left: 0;
+    transform-origin: top left;
+    will-change: transform;
+}
+.depth-space {
+    position: absolute;
+    inset: 0;
+    perspective: 1100px;
+    perspective-origin: 50% 48%;
+}
+.depth-basket, .depth-carton {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 60%;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+}
+.depth-basket { z-index: 2; }
+.depth-carton { z-index: 3; opacity: 0; }
+.depth-crate {
+    position: absolute;
+    left: 106px;
+    top: 196px;
+    width: 548px;
+    height: auto;
+    max-width: none;
+}
+.depth-crate--back { z-index: 1; }
+.depth-crate--front {
+    z-index: 4;
+    clip-path: polygon(0 34%,100% 34%,100% 42%,97% 97%,95% 100%,4% 100%,2.5% 97%,0 42%);
+}
+.depth-item {
+    position: absolute;
+    z-index: 2;
+    object-fit: contain;
+    max-width: none;
+    filter: drop-shadow(2px 10px 6px rgba(0,0,0,.22));
+    will-change: transform, opacity;
+}
+.depth-basket__shadow, .depth-carton__shadow {
+    position: absolute;
+    left: 18%;
+    bottom: 12%;
+    width: 64%;
+    height: 8%;
+    border-radius: 50%;
+    background: rgba(8,16,31,.34);
+    filter: blur(13px);
+}
+.depth-carton__shadow { left: 29%; width: 42%; bottom: 11%; }
+.depth-box {
+    position: absolute;
+    left: 255px;
+    top: 219px;
+    width: 250px;
+    height: 165px;
+    transform-style: preserve-3d;
+    transform: rotateX(-18deg) rotateY(-27deg);
+    --front-lid: 90deg;
+    --back-lid: -90deg;
+}
+.depth-face, .depth-flap {
+    position: absolute;
+    border: 1px solid rgba(73,42,16,.18);
+    background: #c89d68;
+    backface-visibility: visible;
+}
+.depth-face--front, .depth-face--back {
+    width: 250px;
+    height: 165px;
+    inset: 0;
+}
+.depth-face--front {
+    transform: translateZ(90px);
+    background: linear-gradient(135deg,#e5bc88,#bd8a51);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px;
+    color: #253547;
+    font-family: Georgia,serif;
+}
+.depth-face--front span { font-size: 36px; letter-spacing: -2px; font-weight: 700; }
+.depth-face--front em { color: #13458e; }
+.depth-face--front small { font: 600 9px/1.4 system-ui,sans-serif; letter-spacing: .18em; margin-top: 7px; }
+.depth-face--back { transform: rotateY(180deg) translateZ(90px); background: #a47646; }
+.depth-face--left, .depth-face--right {
+    width: 180px;
+    height: 165px;
+    left: 35px;
+    top: 0;
+}
+.depth-face--left { transform: rotateY(-90deg) translateZ(125px); background: linear-gradient(90deg,#927047,#bb8b56); }
+.depth-face--right { transform: rotateY(90deg) translateZ(125px); background: linear-gradient(110deg,#a97c49,#d3a66e); }
+.depth-face--bottom {
+    width: 250px;
+    height: 180px;
+    left: 0;
+    top: -7.5px;
+    transform: rotateX(-90deg) translateZ(82.5px);
+    background: #987043;
+}
+.depth-flap {
+    width: 250px;
+    height: 90px;
+    top: -90px;
+    left: 0;
+    transform-origin: bottom center;
+    background: linear-gradient(90deg,#d9ad79 0 42%,#b8e4df 42% 58%,#d5a774 58%);
+}
+.depth-flap--front { transform: translateZ(90px) rotateX(var(--front-lid)); }
+.depth-flap--back { transform: translateZ(-90px) rotateX(var(--back-lid)); }
+.depth-pick {
+    position: absolute;
+    z-index: 4;
+    left: 50%;
+    top: 45%;
+    width: 228px;
+    height: 228px;
+    object-fit: contain;
+    opacity: 0;
+    filter: drop-shadow(0 18px 18px rgba(0,0,0,.26));
+    will-change: transform,opacity;
+}
+.depth-pick:not([src]) { visibility: hidden; }
+/* The fallback is a real local composition, not an empty placeholder. */
+.depth-still {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    container-type: size;
+}
+.depth-still__world {
+    width: 760px;
+    height: 440px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%) scale(.4);
+    perspective: 1100px;
+}
+.depth-still .depth-carton { opacity: 1; }
+.depth-still--pick .depth-box { --front-lid: -28deg; --back-lid: 28deg; }
+.depth-still__pick {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    width: 210px;
+    height: 210px;
+    object-fit: contain;
+    z-index: 5;
+}
+[data-depth-anchor] { position: relative; }
+[data-depth-active="true"] > .depth-still { visibility: hidden; }
+/* Maintain the recent featured responsive fix; only set an aspect ratio on the intro anchor. */
+#top .journey-intro__anchor { aspect-ratio: 760 / 440; }
+@media (max-width: 820px) {
+    #story.scene--process .scene__stage[data-depth-anchor] {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 760 / 440;
+    }
+    #story.scene--process .scene__sticky {
+        grid-template-rows: auto auto;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .depth-layer { display: none; }
+    [data-depth-active="true"] > .depth-still { visibility: visible; }
+}

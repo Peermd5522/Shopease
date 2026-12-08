@@ -1,9 +1,7 @@
 
 /* =========================================================
-   SHOPEASE — APPLE STYLE BOTTOM NAVIGATION
-   LIGHT + DARK THEME
+   SHOPEASE — APPLE LIQUID GLASS BOTTOM NAVIGATION
    ========================================================= */
-
 
 /* =========================================================
    MAIN NAVIGATION
@@ -26,23 +24,56 @@
 
     padding: var(--nav-padding);
 
-    background: var(--card);
-    border: 1px solid var(--border);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.48),
+            rgba(255, 255, 255, 0.19) 50%,
+            rgba(255, 255, 255, 0.32)
+        );
+
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
     border-radius: 999px;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        0 14px 45px rgba(0, 0, 0, 0.11),
+        0 3px 10px rgba(0, 0, 0, 0.045),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.22);
 
     z-index: 2000;
     isolation: isolate;
 
+    /* Pointer tracking */
     touch-action: none;
 
     transition:
         transform 0.4s cubic-bezier(.16, 1, .3, 1),
         opacity 0.3s ease,
-        visibility 0.3s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+        visibility 0.3s ease;
+}
+
+
+/* =========================================================
+   DARK NAVIGATION
+   ========================================================= */
+
+.dark .bottom-nav {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(55, 55, 62, 0.72),
+            rgba(28, 28, 34, 0.56)
+        );
+
+    border-color: rgba(255, 255, 255, 0.17);
+
+    box-shadow:
+        0 14px 45px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.17);
 }
 
 
@@ -68,9 +99,10 @@
     outline: none;
     background: transparent;
 
-    color: var(--text-secondary);
+    color: var(--color-text);
 
     font-family: inherit;
+
     cursor: pointer;
 
     user-select: none;
@@ -82,6 +114,9 @@
         color 0.22s ease,
         transform 0.28s cubic-bezier(.22, 1, .36, 1);
 }
+
+
+/* ICON */
 
 .bottom-nav-item svg {
     width: 24px;
@@ -95,6 +130,9 @@
         transform 0.30s cubic-bezier(.22, 1, .36, 1);
 }
 
+
+/* LABEL */
+
 .bottom-nav-item span {
     font-size: 11px;
     font-weight: 500;
@@ -107,26 +145,34 @@
         font-weight 0.22s ease;
 }
 
+
+/* =========================================================
+   ACTIVE TAB
+   ========================================================= */
+
 .bottom-nav-item.active {
-    color: var(--primary);
+    color: #13458E;
     transform: scale(1.04);
 }
 
 .bottom-nav-item.active svg {
-    color: var(--primary);
-    stroke: var(--primary);
+    color: #13458E;
+    stroke: #13458E;
     stroke-width: 2.5;
     filter: none;
 }
 
 .bottom-nav-item.active span {
-    color: var(--primary);
+    color: #13458E;
     font-weight: 650;
     text-shadow: none;
 }
 
+
+/* HOVER */
+
 .bottom-nav-item:hover {
-    color: var(--primary);
+    color: #13458E;
 }
 
 .bottom-nav-item:hover svg {
@@ -135,7 +181,7 @@
 
 
 /* =========================================================
-   ACTIVE INDICATOR
+   LIQUID GLASS PRISM INDICATOR
    ========================================================= */
 
 .bottom-nav-indicator {
@@ -151,14 +197,36 @@
 
     border-radius: 999px;
 
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background:
+        radial-gradient(
+            ellipse at 28% 5%,
+            rgba(255, 255, 255, 0.92),
+            transparent 52%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.48),
+            rgba(255, 255, 255, 0.16) 48%,
+            rgba(220, 235, 255, 0.27)
+        );
 
-    box-shadow: none;
+    backdrop-filter: blur(22px) saturate(230%);
+    -webkit-backdrop-filter: blur(22px) saturate(230%);
+
+    border: 1px solid rgba(255, 255, 255, 0.78);
+
+    box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+        inset 1px 0 1px rgba(255, 255, 255, 0.35),
+        0 5px 16px rgba(30, 50, 90, 0.09),
+        0 1px 4px rgba(0, 0, 0, 0.04);
 
     z-index: 1;
 
     cursor: grab;
+
+    /* Events are handled by the navigation container */
     pointer-events: none;
     touch-action: none;
 
@@ -172,18 +240,78 @@
         top 0.25s ease,
         height 0.25s ease,
         box-shadow 0.3s ease,
-        filter 0.3s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+        filter 0.3s ease;
 }
 
-.bottom-nav-indicator::before,
+
+/* TOP GLASS REFLECTION */
+
+.bottom-nav-indicator::before {
+    content: "";
+
+    position: absolute;
+
+    top: 1px;
+    left: 7%;
+
+    width: 86%;
+    height: 44%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(255, 255, 255, 0.22) 55%,
+            transparent
+        );
+
+    filter: blur(1px);
+    opacity: 0.8;
+
+    pointer-events: none;
+}
+
+
+/* PRISM REFRACTION */
+
 .bottom-nav-indicator::after {
-    display: none;
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 12%,
+            rgba(120, 190, 255, 0.16) 28%,
+            rgba(210, 155, 255, 0.15) 43%,
+            rgba(255, 190, 210, 0.13) 57%,
+            rgba(150, 225, 255, 0.17) 72%,
+            transparent 90%
+        );
+
+    background-size: 220% 100%;
+    background-position: 100% 50%;
+
+    opacity: 0.7;
+    mix-blend-mode: screen;
+
+    pointer-events: none;
+
+    transition:
+        background-position 0.65s ease,
+        opacity 0.3s ease;
 }
 
 
-/* INDICATOR POSITION */
+/* =========================================================
+   PRISM POSITION
+   ========================================================= */
 
 .bottom-nav[data-active="offer"] .bottom-nav-indicator {
     transform: translateX(0);
@@ -206,7 +334,9 @@
 }
 
 
-/* DRAGGING */
+/* =========================================================
+   DRAGGING EFFECT
+   ========================================================= */
 
 .bottom-nav.nav-dragging .bottom-nav-indicator {
     transform:
@@ -216,7 +346,8 @@
     top: 4px;
     height: 68px;
 
-    filter: brightness(0.97);
+    filter: saturate(1.3) brightness(1.06);
+
     cursor: grabbing;
 
     transition:
@@ -224,6 +355,63 @@
         height 0.18s ease,
         box-shadow 0.18s ease,
         filter 0.18s ease;
+}
+
+.bottom-nav.nav-dragging .bottom-nav-indicator::after {
+    background-position: 0% 50%;
+    opacity: 1;
+}
+
+
+/* =========================================================
+   DARK MODE PRISM
+   ========================================================= */
+
+.dark .bottom-nav-indicator {
+    background:
+        radial-gradient(
+            ellipse at 28% 5%,
+            rgba(255, 255, 255, 0.3),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.2),
+            rgba(255, 255, 255, 0.055),
+            rgba(110, 150, 210, 0.13)
+        );
+
+    border-color: rgba(255, 255, 255, 0.28);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+        0 6px 22px rgba(0, 0, 0, 0.32);
+}
+
+.dark .bottom-nav-indicator::after {
+    opacity: 0.5;
+}
+
+.dark .bottom-nav.nav-dragging
+.bottom-nav-indicator {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.07)
+        );
+}
+
+.dark .bottom-nav-item.active,
+.dark .bottom-nav-item.active svg,
+.dark .bottom-nav-item.active span {
+    color: #0A84FF;
+}
+
+.dark .bottom-nav-item.active svg {
+    stroke: #0A84FF;
+    filter: none;
 }
 
 
@@ -255,23 +443,29 @@
     opacity: 0;
     pointer-events: none;
 
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.48);
+
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.52);
     border-radius: 999px;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
 
     z-index: 2100;
 
     transition:
         transform 0.52s cubic-bezier(.22, 1.2, .36, 1),
-        opacity 0.22s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+        opacity 0.22s ease;
 }
 
 .bottom-search-open {
-    transform: translateX(-50%) scaleX(1);
+    transform:
+        translateX(-50%)
+        scaleX(1);
 
     opacity: 1;
     pointer-events: auto;
@@ -279,7 +473,7 @@
 
 .bottom-search-bar > svg {
     flex-shrink: 0;
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .bottom-search-bar input {
@@ -291,13 +485,13 @@
 
     background: transparent;
 
-    color: var(--text);
+    color: var(--color-text);
     font-family: inherit;
     font-size: 16px;
 }
 
 .bottom-search-bar input::placeholder {
-    color: var(--text-secondary);
+    color: var(--color-text-secondary);
 }
 
 .bottom-search-close {
@@ -311,8 +505,8 @@
     border: none;
     border-radius: 50%;
 
-    background: var(--surface);
-    color: var(--text);
+    background: rgba(0, 0, 0, 0.055);
+    color: var(--color-text);
 
     cursor: pointer;
 
@@ -323,134 +517,93 @@
 
 .bottom-search-close:hover {
     transform: scale(1.08);
-    background: var(--surface-elevated);
+    background: rgba(0, 0, 0, 0.09);
+}
+
+.dark .bottom-search-bar {
+    background: rgba(25, 25, 28, 0.52);
+
+    border-color: rgba(255, 255, 255, 0.11);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 
 /* =========================================================
-   HORIZONTAL CATEGORY BAR
-   OCCUPIES THE EXACT NAVBAR POSITION
+   CATEGORY PANEL
    ========================================================= */
 
 .bottom-category-panel {
     position: fixed;
 
     left: 50%;
-    bottom: 22px;
+    bottom: 108px;
 
     transform:
         translateX(-50%)
-        scaleX(0.25);
-
-    transform-origin: center;
+        translateY(20px)
+        scale(0.96);
 
     width: min(560px, calc(100% - 32px));
-    height: 76px;
 
-    display: flex;
-    align-items: center;
+    padding: 22px;
 
-    gap: 8px;
-    padding: 7px;
+    background: rgba(255, 255, 255, 0.52);
 
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
 
-    box-shadow: var(--shadow);
+    border: 1px solid rgba(255, 255, 255, 0.56);
+    border-radius: 38px;
+
+    box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
 
     opacity: 0;
     pointer-events: none;
 
-    z-index: 2100;
+    z-index: 1900;
 
     transition:
-        transform 0.52s cubic-bezier(.22, 1.2, .36, 1),
-        opacity 0.22s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+        transform 0.45s cubic-bezier(.22, 1.2, .36, 1),
+        opacity 0.24s ease;
 }
 
 .category-panel-open {
     transform:
         translateX(-50%)
-        scaleX(1);
+        translateY(0)
+        scale(1);
 
     opacity: 1;
     pointer-events: auto;
 }
 
-
-/* CATEGORY OPTIONS — HORIZONTAL SCROLL */
-
-.bottom-category-list {
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-
+.bottom-category-header {
     display: flex;
-    align-items: center;
+    justify-content: space-between;
+    align-items: flex-start;
 
-    gap: 8px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    padding: 0 2px;
-
-    white-space: nowrap;
-
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    margin-bottom: 18px;
 }
 
-.bottom-category-list::-webkit-scrollbar {
-    display: none;
+.bottom-category-header h3 {
+    margin: 0 0 3px;
+    font-size: 20px;
 }
 
-.bottom-category-list button {
-    flex: 0 0 auto;
-
-    padding: 10px 15px;
-
-    border: none;
-    border-radius: 999px;
-
-    background: var(--surface);
-    color: var(--text);
-
-    font-family: inherit;
+.bottom-category-header p {
+    margin: 0;
     font-size: 13px;
-    font-weight: 500;
-
-    white-space: nowrap;
-
-    cursor: pointer;
-
-    transition:
-        background 0.25s ease,
-        color 0.25s ease,
-        transform 0.25s ease;
+    color: var(--color-text-secondary);
 }
 
-.bottom-category-list button:hover {
-    transform: translateY(-1px);
-    background: var(--surface-elevated);
-}
-
-.bottom-category-list button.active {
-    background: var(--primary);
-    color: #ffffff;
-}
-
-
-/* CATEGORY CLOSE BUTTON */
-
-.bottom-category-close {
-    flex: 0 0 48px;
-
-    width: 48px;
-    height: 48px;
+.bottom-panel-close {
+    width: 34px;
+    height: 34px;
 
     display: flex;
     align-items: center;
@@ -459,21 +612,67 @@
     border: none;
     border-radius: 50%;
 
-    background: var(--surface);
-    color: var(--text);
+    background: rgba(0, 0, 0, 0.055);
+    color: var(--color-text);
 
     cursor: pointer;
 
     transition:
         transform 0.25s ease,
-        background 0.25s ease,
-        color 0.25s ease;
+        background 0.25s ease;
 }
 
-.bottom-category-close:hover {
+.bottom-panel-close:hover {
     transform: scale(1.08);
-    background: var(--surface-elevated);
-    color: var(--primary);
+    background: rgba(0, 0, 0, 0.09);
+}
+
+.bottom-category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.bottom-category-list button {
+    padding: 9px 14px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: rgba(0, 0, 0, 0.045);
+    color: var(--color-text);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.bottom-category-list button:hover {
+    transform: translateY(-1px);
+}
+
+.bottom-category-list button.active {
+    background: var(--color-text);
+    color: white;
+}
+
+.dark .bottom-category-panel {
+    background: rgba(25, 25, 28, 0.54);
+    border-color: rgba(255, 255, 255, 0.11);
+}
+
+.dark .bottom-category-list button {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .bottom-category-list button.active {
+    background: white;
+    color: #0F1628;
 }
 
 
@@ -503,11 +702,17 @@
     gap: 12px;
     padding: 7px;
 
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.50);
+
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
     border-radius: 999px;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
 
     opacity: 0;
     pointer-events: none;
@@ -516,9 +721,7 @@
 
     transition:
         transform 0.52s cubic-bezier(.22, 1.2, .36, 1),
-        opacity 0.22s ease,
-        background 0.25s ease,
-        border-color 0.25s ease;
+        opacity 0.22s ease;
 }
 
 .more-panel-open {
@@ -547,7 +750,7 @@
     border-radius: 999px;
 
     background: transparent;
-    color: var(--text);
+    color: var(--color-text);
 
     font-family: inherit;
     cursor: pointer;
@@ -558,7 +761,7 @@
 }
 
 .bottom-more-panel button:hover {
-    background: var(--surface);
+    background: rgba(0, 0, 0, 0.045);
     transform: translateY(-2px);
 }
 
@@ -573,9 +776,21 @@
     line-height: 1;
 }
 
+.dark .bottom-more-panel {
+    background: rgba(25, 25, 28, 0.53);
+    border-color: rgba(255, 255, 255, 0.11);
+
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.38);
+}
+
+.dark .bottom-more-panel button:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
 
 /* =========================================================
-   CHATBOT OPEN — HIDE NAVIGATION
+   CHATBOT OPEN — HIDE ENTIRE BOTTOM NAVIGATION
    ========================================================= */
 
 .bottom-nav-wrapper {
@@ -612,7 +827,7 @@
 
         grid-template-columns: repeat(5, 1fr);
 
-        border-radius: 999px;
+        border-radius: 28px;
 
         z-index: 9999;
 
@@ -663,14 +878,17 @@
 
     .bottom-category-panel {
         left: 50%;
-        bottom: 16px;
+        bottom: 100px;
 
         width: calc(100% - 24px);
-        height: 72px;
 
-        border-radius: 28px;
+        max-height: calc(100vh - 130px);
 
-        z-index: 10000;
+        overflow-y: auto;
+
+        border-radius: 32px;
+
+        z-index: 9000;
     }
 
     .bottom-more-panel {
@@ -706,7 +924,7 @@
 
         padding: 6px;
 
-        border-radius: 999px;
+        border-radius: 25px;
 
         z-index: 9999;
 
@@ -761,32 +979,17 @@
 
     .bottom-category-panel {
         left: 50%;
-        bottom: 10px;
+        bottom: 88px;
 
         width: calc(100% - 18px);
-        height: 68px;
 
-        padding: 6px;
+        max-height: calc(100vh - 110px);
 
-        border-radius: 24px;
+        padding: 18px;
 
-        z-index: 10000;
-    }
+        border-radius: 28px;
 
-    .bottom-category-list {
-        gap: 6px;
-    }
-
-    .bottom-category-list button {
-        padding: 9px 12px;
-        font-size: 11px;
-    }
-
-    .bottom-category-close {
-        flex-basis: 42px;
-
-        width: 42px;
-        height: 42px;
+        overflow-y: auto;
     }
 
     .bottom-more-panel {

@@ -1,135 +1,251 @@
-.admin-navbar {
-    position: sticky;
-    top: 16px;
-    width: 92%;
-    max-width: 1400px;
-    margin: 0 auto;
+
+/* SHOPEASE — ADMIN GLASS CONTROLS */
+
+.app-theme header.admin-navbar {
+    position: relative;
+    z-index: 100;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 28px;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-radius: 36px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: var(--shadow);
-    z-index: 1000;
-}
 
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px clamp(16px, 4vw, 48px);
+    gap: 16px;
 
-/* Logo */
-
-.admin-navbar-logo a {
-    text-decoration: none;
-    color: var(--text);
-    font-size: 24px;
-    font-weight: 700;
-}
-
-
-/* Navigation */
-
-.admin-navbar-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-
-
-.admin-navbar-links a {
-
-    text-decoration: none;
-    color: var(--text-secondary);
-    font-size: 15px;
-    font-weight: 500;
-    transition:
-        color 0.2s ease,
-        transform 0.2s ease;
-}
-
-
-.admin-navbar-links a:hover {
-    color: var(--text);
-    transform: translateY(-1px);
-}
-
-
-.admin-navbar-links a.active {
-    color: var(--text);
-    font-weight: 600;
-}
-
-
-/* Logout */
-
-.admin-logout-button {
-    padding: 10px 18px;
+    background: transparent !important;
     border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* INDIVIDUAL GLASS CAPSULES */
+
+.app-theme .admin-glass {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.88),
+        rgba(255,255,255,.38)
+    );
+
+    border: 1px solid rgba(255,255,255,.88);
     border-radius: 999px;
-    background: var(--text);
-    color: var(--card);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    box-shadow:
+        0 8px 26px rgba(15,22,40,.10),
+        inset 0 1px 1px rgba(255,255,255,.95),
+        inset 0 -1px 2px rgba(19,69,142,.08);
+
+    color: var(--text);
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        transform .3s cubic-bezier(.2,.7,.3,1),
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+/* SPECULAR GLASS REFLECTION */
+
+.app-theme .admin-glass::before {
+    content: "";
+
+    position: absolute;
+    inset: 2px;
+    z-index: -1;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        150deg,
+        rgba(255,255,255,.30),
+        transparent 55%
+    );
+
+    pointer-events: none;
+}
+
+/* DARK MODE */
+
+.app-theme.dark .admin-glass {
+    background: linear-gradient(
+        145deg,
+        rgba(80,103,127,.54),
+        rgba(28,41,63,.65)
+    );
+
+    border-color: rgba(179,197,217,.25);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.22),
+        inset 0 1px 1px rgba(255,255,255,.18),
+        inset 0 -1px 2px rgba(0,0,0,.22);
+}
+
+.app-theme .admin-glass svg {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+/* BRAND CAPSULE */
+
+.app-theme .admin-brand-capsule {
+    padding: 12px 22px;
+    min-height: 60px;
+}
+
+.admin-brand-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.admin-brand-copy strong {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.6px;
+    color: var(--text);
+}
+
+.admin-brand-copy small {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--text-secondary);
+}
+
+/* LOGOUT CAPSULE */
+
+.app-theme .admin-logout-capsule {
+    min-height: 46px;
+    padding: 12px 21px;
+
     font-size: 14px;
     font-weight: 600;
-    cursor: pointer;
-    transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
 }
 
+/* BACK ICON */
 
-.admin-logout-button:hover {
-    transform: translateY(-2px);
-    opacity: 0.85;
+.app-theme.route-page:has(> .page-back-slot) {
+    padding-top: 0;
 }
 
+.app-theme .page-back-slot {
+    display: flex;
+    align-items: center;
 
-/* Dark Mode */
+    min-height: 66px;
+    padding: 16px clamp(16px, 4vw, 48px) 4px;
 
-.dark .admin-navbar {
-    background: rgba(30, 30, 30, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: transparent;
 }
 
+.app-theme .page-return-glass {
+    width: 46px;
+    height: 46px;
 
-/* Tablet */
+    flex: 0 0 46px;
 
-@media (max-width: 900px) {
+    padding: 0;
+    border-radius: 50%;
+}
 
-    .admin-navbar {
-        width: 94%;
-        padding: 15px 22px;
-    }
+/* Hide legacy back controls if they still exist. */
 
-    .admin-navbar-links {
-        gap: 18px;
-    }
+.app-theme .cart-page .back-button,
+.app-theme .wishlist-page .back-button,
+.app-theme .product-page > button,
+.app-theme .profile-back-btn {
+    display: none;
+}
 
-    .admin-navbar-links a {
-        font-size: 14px;
+/* SMOOTH INTERACTION */
+
+@media (hover: hover) {
+
+    .app-theme .admin-glass:hover {
+        transform: translateY(-2px);
+        border-color: var(--primary);
     }
 }
 
+.app-theme .admin-glass:active {
+    transform: scale(.94);
+}
 
-/* Mobile */
+.app-theme .admin-glass:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
 
-@media (max-width: 700px) {
+.app-theme .admin-dashboard > p {
+    color: var(--text-secondary);
+}
 
-    .admin-navbar {
-        width: 95%;
-        padding: 14px 18px;
-        flex-wrap: wrap;
-        gap: 15px;
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .app-theme header.admin-navbar {
+        padding: 16px;
+        gap: 10px;
     }
 
-    .admin-navbar-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
+    .app-theme .admin-brand-capsule {
+        min-height: 52px;
+        padding: 10px 14px;
+        gap: 8px;
     }
 
-    .admin-navbar-logo a {
-        font-size: 20px;
+    .admin-brand-copy strong {
+        font-size: 16px;
+    }
+
+    .admin-brand-copy small {
+        font-size: 9px;
+    }
+
+    .app-theme .admin-brand-capsule svg {
+        width: 18px;
+    }
+
+    .app-theme .admin-logout-capsule {
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .app-theme .page-return-glass {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app-theme .admin-glass {
+        transition: none;
     }
 }

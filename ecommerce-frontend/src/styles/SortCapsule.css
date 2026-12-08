@@ -1,0 +1,302 @@
+
+/* =========================================================
+   SHOPEASE - SEAMLESS MORPHING SORT CAPSULE
+   ========================================================= */
+
+.sort-capsule {
+
+    --sort-size: 54px;
+    --sort-width: 220px;
+    --sort-easing: cubic-bezier(.22, 1, .36, 1);
+
+    --sort-bg: rgba(255, 248, 239, .88);
+    --sort-text: #0F1628;
+    --sort-border: rgba(255, 255, 255, .85);
+    --sort-hover: rgba(15, 22, 40, .07);
+    --sort-accent: #13458E;
+
+    position: relative;
+
+    width: var(--sort-width);
+    height: var(--sort-size);
+
+    flex: 0 0 var(--sort-width);
+
+    align-self: flex-start;
+
+    margin-left: auto;
+
+    z-index: 10;
+}
+
+.dark .sort-capsule {
+
+    --sort-bg: rgba(65, 48, 38, .88);
+    --sort-text: #F2F9FF;
+    --sort-border: rgba(255, 255, 255, .38);
+    --sort-hover: rgba(255, 255, 255, .09);
+    --sort-accent: #76F7F3;
+}
+
+.sort-capsule.is-open {
+    z-index: 50;
+}
+
+/* The glass shell floats without expanding the section. */
+
+.sort-capsule__shell {
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    color: var(--sort-text);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, .13),
+            transparent 65%
+        ),
+        var(--sort-bg);
+
+    backdrop-filter: blur(28px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(150%);
+
+    border: 1px solid var(--sort-border);
+
+    border-radius: 999px;
+
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, .13),
+        inset 0 1px 1px rgba(255, 255, 255, .35);
+
+    transition:
+        border-radius .48s var(--sort-easing),
+        box-shadow .48s var(--sort-easing),
+        background-color .35s ease;
+}
+
+/* Open upwards when there is insufficient space below. */
+
+.sort-capsule--up .sort-capsule__shell {
+
+    top: auto;
+    bottom: 0;
+}
+
+.sort-capsule.is-open .sort-capsule__shell {
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, .20),
+        inset 0 1px 1px rgba(255, 255, 255, .35);
+}
+
+/* Closed state */
+
+.sort-capsule__closed {
+
+    display: grid;
+
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+
+    transition:
+        grid-template-rows .48s var(--sort-easing),
+        opacity .22s ease .12s;
+}
+
+/* Remove the heading and arrow completely when opened. */
+
+.sort-capsule.is-open .sort-capsule__closed {
+
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition:
+        grid-template-rows .48s var(--sort-easing),
+        opacity .12s ease;
+}
+
+.sort-capsule__clip {
+
+    min-height: 0;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+.sort-capsule__trigger {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 52px;
+
+    padding: 0 19px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--sort-text);
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sort-capsule__trigger svg {
+    flex-shrink: 0;
+}
+
+/* Options morph into the same glass surface. */
+
+.sort-capsule__expand {
+
+    display: grid;
+
+    grid-template-rows: 0fr;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        grid-template-rows .48s var(--sort-easing),
+        opacity .15s ease,
+        visibility 0s .48s;
+}
+
+.sort-capsule.is-open .sort-capsule__expand {
+
+    grid-template-rows: 1fr;
+
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transition:
+        grid-template-rows .48s var(--sort-easing),
+        opacity .28s ease .10s,
+        visibility 0s;
+}
+
+/* No title, separator or repeated selected option. */
+
+.sort-capsule__options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 2px;
+
+    box-sizing: border-box;
+
+    padding: 6px;
+
+    max-height: var(--sort-menu-height, 230px);
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+}
+
+.sort-capsule__option {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 100%;
+
+    min-height: 40px;
+
+    padding: 9px 13px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    background: transparent;
+
+    color: var(--sort-text);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 550;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background .22s ease,
+        color .22s ease;
+}
+
+.sort-capsule__option:hover {
+
+    background: var(--sort-hover);
+
+    color: var(--sort-accent);
+}
+
+.sort-capsule button:focus-visible {
+
+    outline: 2px solid var(--sort-accent);
+
+    outline-offset: -3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+
+    .sort-capsule {
+
+        width: min(220px, 100%);
+
+        flex: none;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sort-capsule *,
+    .sort-capsule__shell {
+
+        transition: none !important;
+    }
+}

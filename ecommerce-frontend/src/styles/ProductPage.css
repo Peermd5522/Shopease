@@ -166,7 +166,7 @@
     border: none;
     border-radius: 22px;
     background: var(--primary);
-    color: #ffffff;
+    color: var(--on-primary, #ffffff);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;

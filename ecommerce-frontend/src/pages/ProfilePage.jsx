@@ -1,6 +1,6 @@
 
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
 import { API_URL } from "../config";
@@ -194,10 +194,7 @@ function ProfilePage() {
         <div className="profile-page">
             <div className="profile-container">
 
-                <Link to="/home" className="profile-back-btn">
-                    <ArrowLeft size={18} />
-                    Back to Store
-                </Link>
+
 
                 <div className="profile-heading">
                     <h1>My Profile</h1>
