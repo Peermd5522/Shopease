@@ -90,7 +90,7 @@
 .chatbot-header h3 {
     margin: 0;
 
-    color: #0F1628;
+    color: #210F19;
 
     font-size: 15px;
     font-weight: 600;
@@ -181,7 +181,7 @@
     align-self: flex-start;
 
     background: #e9e9eb;
-    color: #0F1628;
+    color: #210F19;
 
     border-bottom-left-radius: 6px;
 }
@@ -189,7 +189,7 @@
 .chat-message.user {
     align-self: flex-end;
 
-    background: #13458E;
+    background: #782C49;
     color: white;
 
     border-bottom-right-radius: 6px;
@@ -229,7 +229,7 @@
     border: none;
     background: none;
 
-    color: #13458E;
+    color: #782C49;
 
     font-size: 13px;
     font-weight: 600;
@@ -246,7 +246,7 @@
 .chatbot-product-card p {
     margin: 5px 0 0;
 
-    color: #50677F;
+    color: #76535F;
 
     font-size: 12px;
     font-weight: 400;
@@ -273,11 +273,11 @@
 
     padding: 12px 16px;
 
-    border: 1px solid #D5E3EE;
+    border: 1px solid #E6CDD3;
     border-radius: 22px;
 
-    background: #EFF7FA;
-    color: #0F1628;
+    background: #FFF1F0;
+    color: #210F19;
 
     outline: none;
 
@@ -289,14 +289,14 @@
 }
 
 .chatbot-input input::placeholder {
-    color: #647C94;
+    color: #89616D;
 }
 
 .chatbot-input input:focus {
-    border-color: #13458E;
+    border-color: #782C49;
     background: white;
 
-    box-shadow: 0 0 0 3px rgba(19, 69, 142, 0.09);
+    box-shadow: 0 0 0 3px rgba(120,44,73, 0.09);
 }
 
 .chatbot-input button {
@@ -307,7 +307,7 @@
     border: none;
     border-radius: 50%;
 
-    background: #13458E;
+    background: #782C49;
     color: white;
 
     display: flex;
@@ -319,7 +319,7 @@
 }
 
 .chatbot-input button:hover:not(:disabled) {
-    background: #103873;
+    background: #602139;
     transform: scale(1.05);
 }
 

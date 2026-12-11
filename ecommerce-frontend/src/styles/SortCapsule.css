@@ -10,10 +10,10 @@
     --sort-easing: cubic-bezier(.22, 1, .36, 1);
 
     --sort-bg: rgba(255, 248, 239, .88);
-    --sort-text: #0F1628;
+    --sort-text: #210F19;
     --sort-border: rgba(255, 255, 255, .85);
-    --sort-hover: rgba(15, 22, 40, .07);
-    --sort-accent: #13458E;
+    --sort-hover: rgba(33,15,25, .07);
+    --sort-accent: #782C49;
 
     position: relative;
 
@@ -32,10 +32,10 @@
 .dark .sort-capsule {
 
     --sort-bg: rgba(65, 48, 38, .88);
-    --sort-text: #F2F9FF;
+    --sort-text: #FFF1F0;
     --sort-border: rgba(255, 255, 255, .38);
     --sort-hover: rgba(255, 255, 255, .09);
-    --sort-accent: #76F7F3;
+    --sort-accent: #D8A0A5;
 }
 
 .sort-capsule.is-open {

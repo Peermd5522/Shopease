@@ -151,19 +151,19 @@
    ========================================================= */
 
 .bottom-nav-item.active {
-    color: #13458E;
+    color: #782C49;
     transform: scale(1.04);
 }
 
 .bottom-nav-item.active svg {
-    color: #13458E;
-    stroke: #13458E;
+    color: #782C49;
+    stroke: #782C49;
     stroke-width: 2.5;
     filter: none;
 }
 
 .bottom-nav-item.active span {
-    color: #13458E;
+    color: #782C49;
     font-weight: 650;
     text-shadow: none;
 }
@@ -172,7 +172,7 @@
 /* HOVER */
 
 .bottom-nav-item:hover {
-    color: #13458E;
+    color: #782C49;
 }
 
 .bottom-nav-item:hover svg {
@@ -207,7 +207,7 @@
             145deg,
             rgba(255, 255, 255, 0.48),
             rgba(255, 255, 255, 0.16) 48%,
-            rgba(220, 235, 255, 0.27)
+            rgba(240,210,218, 0.27)
         );
 
     backdrop-filter: blur(22px) saturate(230%);
@@ -219,7 +219,7 @@
         inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
         inset 0 -1px 1px rgba(255, 255, 255, 0.35),
         inset 1px 0 1px rgba(255, 255, 255, 0.35),
-        0 5px 16px rgba(30, 50, 90, 0.09),
+        0 5px 16px rgba(75,30,50, 0.09),
         0 1px 4px rgba(0, 0, 0, 0.04);
 
     z-index: 1;
@@ -288,10 +288,10 @@
         linear-gradient(
             115deg,
             transparent 12%,
-            rgba(120, 190, 255, 0.16) 28%,
+            rgba(216,160,165, 0.16) 28%,
             rgba(210, 155, 255, 0.15) 43%,
             rgba(255, 190, 210, 0.13) 57%,
-            rgba(150, 225, 255, 0.17) 72%,
+            rgba(235,185,190, 0.17) 72%,
             transparent 90%
         );
 
@@ -378,7 +378,7 @@
             145deg,
             rgba(255, 255, 255, 0.2),
             rgba(255, 255, 255, 0.055),
-            rgba(110, 150, 210, 0.13)
+            rgba(160,85,110, 0.13)
         );
 
     border-color: rgba(255, 255, 255, 0.28);
@@ -406,11 +406,11 @@
 .dark .bottom-nav-item.active,
 .dark .bottom-nav-item.active svg,
 .dark .bottom-nav-item.active span {
-    color: #0A84FF;
+    color: #EDB5B9;
 }
 
 .dark .bottom-nav-item.active svg {
-    stroke: #0A84FF;
+    stroke: #EDB5B9;
     filter: none;
 }
 
@@ -672,7 +672,7 @@
 
 .dark .bottom-category-list button.active {
     background: white;
-    color: #0F1628;
+    color: #210F19;
 }
 
 

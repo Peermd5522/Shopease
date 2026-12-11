@@ -48,9 +48,9 @@
     -webkit-backdrop-filter: blur(24px) saturate(160%);
 
     box-shadow:
-        0 8px 26px rgba(15,22,40,.10),
+        0 8px 26px rgba(33,15,25,.10),
         inset 0 1px 1px rgba(255,255,255,.95),
-        inset 0 -1px 2px rgba(19,69,142,.08);
+        inset 0 -1px 2px rgba(120,44,73,.08);
 
     color: var(--text);
 

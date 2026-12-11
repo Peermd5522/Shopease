@@ -55,7 +55,7 @@
     opacity:1;
     background:var(--ink);
     color:var(--oat);
-    box-shadow:0 8px 18px -8px rgba(15, 22, 40,.6);
+    box-shadow:0 8px 18px -8px rgba(33,15,25,.6);
 }
 
 .dark .category-bar button.active{
@@ -84,7 +84,7 @@
 }
 
 .sort-box select option{
-    color:#0F1628;
+    color:#210F19;
 }
 
 /* Tablet & mobile */

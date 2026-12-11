@@ -6,11 +6,11 @@
    ========================================================= */
 
 :root {
-    --ink: #0F1628;
-    --oat: #EFF7FA;
-    --scene: #13458E;
-    --scene-deep: #0F1628;
-    --marigold: #76F7F3;
+    --ink: #210F19;
+    --oat: #FFF1F0;
+    --scene: #782C49;
+    --scene-deep: #210F19;
+    --marigold: #D8A0A5;
 
     --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
     --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,7 +29,7 @@
     --g-low: rgba(255, 255, 255, 0.4);
     --g-rim-a: rgba(255, 255, 255, 0.95);
     --g-rim-b: rgba(255, 255, 255, 0.1);
-    --g-shadow: rgba(15, 22, 40, 0.16);
+    --g-shadow: rgba(33,15,25, 0.16);
 
     isolation: isolate;
     color: var(--g-ink);
@@ -46,7 +46,7 @@
 
     box-shadow:
         0 12px 36px var(--g-shadow),
-        0 2px 6px rgba(15, 22, 40, 0.06),
+        0 2px 6px rgba(33,15,25, 0.06),
         inset 0 1px 1px rgba(255, 255, 255, 0.85),
         inset 0 -1px 2px rgba(255, 255, 255, 0.2);
 }

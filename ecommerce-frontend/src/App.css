@@ -9,16 +9,16 @@
 .light {
     color-scheme: light;
 
-    --bg: #EFF7FA;
+    --bg: #FFF1F0;
     --card: #FFFFFF;
-    --surface: #EFF7FA;
+    --surface: #FFF1F0;
     --surface-elevated: #FFFFFF;
 
-    --text: #0F1628;
-    --text-secondary: #50677F;
+    --text: #210F19;
+    --text-secondary: #76535F;
 
-    --primary: #13458E;
-    --primary-hover: #103873;
+    --primary: #782C49;
+    --primary-hover: #602139;
 
     --border: #d2d2d7;
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
@@ -29,16 +29,16 @@
 .dark {
     color-scheme: dark;
 
-    --bg: #0F1628;
-    --card: #1C293F;
-    --surface: #1C293F;
+    --bg: #210F19;
+    --card: #422332;
+    --surface: #422332;
     --surface-elevated: #3a3a3c;
 
-    --text: #EFF7FA;
-    --text-secondary: #B3C5D9;
+    --text: #FFF1F0;
+    --text-secondary: #DCC1C7;
 
-    --primary: #13458E;
-    --primary-hover: #A6FFFC;
+    --primary: #782C49;
+    --primary-hover: #F2C5C9;
 
     --border: #424245;
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.20);

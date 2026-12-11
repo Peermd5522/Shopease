@@ -6,15 +6,15 @@
 
 :root {
 
-    --electric-aqua: #76F7F3;
-    --steel-azure: #13458E;
-    --corbeau: #0F1628;
+    --electric-aqua: #D8A0A5;
+    --steel-azure: #782C49;
+    --corbeau: #210F19;
 
-    --ink: #0F1628;
-    --oat: #EFF7FA;
-    --scene: #13458E;
-    --scene-deep: #0F1628;
-    --marigold: #76F7F3;
+    --ink: #210F19;
+    --oat: #FFF1F0;
+    --scene: #782C49;
+    --scene-deep: #210F19;
+    --marigold: #D8A0A5;
 }
 
 /* =========================================================
@@ -24,42 +24,42 @@
 :root,
 .app-theme.light {
 
-    --color-background: #EFF7FA;
+    --color-background: #FFF1F0;
     --color-surface: #FFFFFF;
-    --color-surface-soft: #E8F2F7;
+    --color-surface-soft: #F6E3E5;
 
-    --color-text: #0F1628;
-    --color-text-secondary: #50677F;
-    --color-text-tertiary: #647C94;
-    --color-border: #D5E3EE;
+    --color-text: #210F19;
+    --color-text-secondary: #76535F;
+    --color-text-tertiary: #89616D;
+    --color-border: #E6CDD3;
 
-    --color-primary: #13458E;
-    --color-primary-hover: #103873;
+    --color-primary: #782C49;
+    --color-primary-hover: #602139;
 
-    --bg: #EFF7FA;
+    --bg: #FFF1F0;
     --card: #FFFFFF;
-    --surface: #E8F2F7;
+    --surface: #F6E3E5;
     --surface-elevated: #FFFFFF;
 
-    --text: #0F1628;
-    --text-secondary: #50677F;
+    --text: #210F19;
+    --text-secondary: #76535F;
 
-    --primary: #13458E;
-    --primary-hover: #103873;
+    --primary: #782C49;
+    --primary-hover: #602139;
     --on-primary: #FFFFFF;
 
-    --border: #D5E3EE;
+    --border: #E6CDD3;
 
     --capsule-bg: #FFFFFF;
-    --capsule-edge: #D7E4F0;
-    --capsule-selected: #EDF4FC;
-    --capsule-text: #0F1628;
-    --capsule-hover: #E5EFF8;
+    --capsule-edge: #E5CDD3;
+    --capsule-selected: #F5DFE3;
+    --capsule-text: #210F19;
+    --capsule-hover: #F1D9DE;
 
-    --apple-blue: #007AFF;
+    --apple-blue: #8E3854;
 
     --capsule-shadow:
-        0 12px 32px rgba(15,22,40,.12),
+        0 12px 32px rgba(33,15,25,.12),
         inset 0 1px 1px #FFFFFF;
 }
 
@@ -69,39 +69,39 @@
 
 .app-theme.dark {
 
-    --color-background: #0F1628;
-    --color-surface: #1C293F;
-    --color-surface-soft: #172237;
+    --color-background: #210F19;
+    --color-surface: #422332;
+    --color-surface-soft: #321C28;
 
-    --color-text: #F2F9FF;
-    --color-text-secondary: #B3C5D9;
-    --color-text-tertiary: #91A8C0;
-    --color-border: #30435E;
+    --color-text: #FFF1F0;
+    --color-text-secondary: #DCC1C7;
+    --color-text-tertiary: #B99BA5;
+    --color-border: #634052;
 
-    --color-primary: #76F7F3;
-    --color-primary-hover: #A6FFFC;
+    --color-primary: #D8A0A5;
+    --color-primary-hover: #F2C5C9;
 
-    --bg: #0F1628;
-    --card: #1C293F;
-    --surface: #172237;
-    --surface-elevated: #25364F;
+    --bg: #210F19;
+    --card: #422332;
+    --surface: #321C28;
+    --surface-elevated: #543042;
 
-    --text: #F2F9FF;
-    --text-secondary: #B3C5D9;
+    --text: #FFF1F0;
+    --text-secondary: #DCC1C7;
 
-    --primary: #76F7F3;
-    --primary-hover: #A6FFFC;
-    --on-primary: #0F1628;
+    --primary: #D8A0A5;
+    --primary-hover: #F2C5C9;
+    --on-primary: #210F19;
 
-    --border: #30435E;
+    --border: #634052;
 
-    --capsule-bg: #202D43;
-    --capsule-edge: #3C506D;
-    --capsule-selected: #101C30;
-    --capsule-text: #F2F9FF;
-    --capsule-hover: #30445F;
+    --capsule-bg: #422332;
+    --capsule-edge: #795264;
+    --capsule-selected: #210F19;
+    --capsule-text: #FFF1F0;
+    --capsule-hover: #583345;
 
-    --apple-blue: #0A84FF;
+    --apple-blue: #EDB5B9;
 
     --capsule-shadow:
         0 14px 36px rgba(0,0,0,.30),
@@ -119,37 +119,37 @@
     background:
         radial-gradient(
             ellipse at 83% 65%,
-            rgba(118,247,243,.36),
+            rgba(216,160,165,.36),
             transparent 38%
         ),
         radial-gradient(
             ellipse at 90% 5%,
-            #13458E,
+            #782C49,
             transparent 45%
         ),
         linear-gradient(
             135deg,
-            #0F1628,
-            #112746 70%,
-            #13458E
+            #210F19,
+            #381826 70%,
+            #782C49
         );
 
-    color: #F2F9FF;
+    color: #FFF1F0;
 }
 
 .app-theme #top.journey-intro h1 {
-    color: #F2F9FF;
+    color: #FFF1F0;
 }
 
 .app-theme #top.journey-intro h1 em,
 .app-theme #top .journey-kicker,
 .app-theme #top .journey-intro__place svg {
-    color: #76F7F3;
+    color: #D8A0A5;
 }
 
 .app-theme #top.journey-intro p,
 .app-theme #top .journey-intro__place {
-    color: #C5DCEB;
+    color: #E7CCD0;
 }
 
 /* Process: steel azure */
@@ -159,16 +159,16 @@
     background:
         radial-gradient(
             ellipse at 20% 55%,
-            rgba(118,247,243,.18),
+            rgba(216,160,165,.18),
             transparent 40%
         ),
         radial-gradient(
             ellipse at 45% 50%,
-            #13458E,
-            #0F1628 95%
+            #782C49,
+            #210F19 95%
         );
 
-    color: #F2F9FF;
+    color: #FFF1F0;
 }
 
 /* Featured: corbeau with electric aqua glow */
@@ -178,26 +178,26 @@
     background:
         radial-gradient(
             ellipse at 90% 18%,
-            rgba(118,247,243,.28),
+            rgba(216,160,165,.28),
             transparent 38%
         ),
         radial-gradient(
             ellipse at 72% 65%,
-            #13458E,
+            #782C49,
             transparent 48%
         ),
-        #0F1628;
+        #210F19;
 
-    color: #F2F9FF;
+    color: #FFF1F0;
 }
 
 .app-theme #picks .order__cta {
-    background: #76F7F3;
-    color: #0F1628;
+    background: #D8A0A5;
+    color: #210F19;
 }
 
 .app-theme #picks .order__cta:hover:not(:disabled) {
-    background: #A6FFFC;
+    background: #F2C5C9;
 }
 
 /* =========================================================
@@ -375,24 +375,24 @@
 .app-theme #picks .pick.glass,
 .app-theme #picks .stepper.glass {
 
-    --g-ink: #F2F9FF;
+    --g-ink: #FFF1F0;
 
-    background: #202D43;
+    background: #422332;
 
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 
-    color: #F2F9FF;
+    color: #FFF1F0;
 }
 
 .app-theme #picks .pick.is-on {
 
-    --g-ink: #0F1628;
+    --g-ink: #210F19;
 
-    background: #76F7F3;
-    color: #0F1628;
+    background: #D8A0A5;
+    color: #210F19;
 
-    box-shadow: 0 0 0 2px #76F7F3;
+    box-shadow: 0 0 0 2px #D8A0A5;
 }
 
 /* =========================================================
@@ -410,7 +410,7 @@
     border: 1px solid var(--border);
 
     box-shadow:
-        0 16px 36px -18px rgba(15,22,40,.25);
+        0 16px 36px -18px rgba(33,15,25,.25);
 }
 
 .app-theme .wishlist-button[aria-pressed="true"] {
@@ -629,8 +629,8 @@
 }
 
 ::selection {
-    background: #76F7F3;
-    color: #0F1628;
+    background: #D8A0A5;
+    color: #210F19;
 }
 
 
@@ -1249,9 +1249,9 @@
     -webkit-backdrop-filter: blur(20px) saturate(150%);
 
     box-shadow:
-        0 8px 24px rgba(15, 22, 40, .10),
+        0 8px 24px rgba(33,15,25, .10),
         inset 0 1px 1px rgba(255, 255, 255, .95),
-        inset 0 -1px 2px rgba(19, 69, 142, .08);
+        inset 0 -1px 2px rgba(120,44,73, .08);
 
     color: var(--primary);
     cursor: pointer;
@@ -1382,7 +1382,7 @@ html .app-theme .bottom-nav-wrapper .bottom-nav {
     box-sizing: border-box;
 
     box-shadow:
-        0 8px 28px rgba(15,22,40,.12),
+        0 8px 28px rgba(33,15,25,.12),
         inset 0 1px 1px rgba(255,255,255,.18);
 }
 
@@ -1888,3 +1888,125 @@ html body .app-theme .bottom-nav-wrapper
 }
 
 /* SHOPEASE RESPONSIVE DOCK END */
+
+
+/* SHOPEASE LIGHT CINEMATIC THEME */
+
+/* Section 1 — Introduction */
+
+.app-theme.light #top.journey-intro {
+    background:
+        radial-gradient(
+            ellipse at 83% 65%,
+            rgba(216, 160, 165, .45),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #FFF1F0 0%,
+            #F8E5E8 55%,
+            #E8BEC7 100%
+        );
+
+    color: #210F19;
+}
+
+.app-theme.light #top.journey-intro h1 {
+    color: #210F19;
+}
+
+.app-theme.light #top.journey-intro h1 em,
+.app-theme.light #top .journey-kicker,
+.app-theme.light #top .journey-intro__place svg {
+    color: #A45168;
+}
+
+.app-theme.light #top.journey-intro p,
+.app-theme.light #top .journey-intro__place {
+    color: #76535F;
+}
+
+/* Section 2 — Discovery and packaging */
+
+.app-theme.light #story.scene--process {
+    background:
+        radial-gradient(
+            ellipse at 25% 50%,
+            rgba(216, 160, 165, .40),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #F5DFE3,
+            #FFF1F0
+        );
+
+    color: #210F19;
+
+    --journey-cream: #210F19;
+    --journey-muted: #76535F;
+}
+
+.app-theme.light #story .steps__captions p {
+    color: #210F19;
+}
+
+.app-theme.light #story .steps__captions::before {
+    color: #A45168;
+}
+
+.app-theme.light #story .journey-detail {
+    color: #76535F;
+}
+
+/* Section 3 — Featured products */
+
+.app-theme.light #picks.scene--featured {
+    background:
+        radial-gradient(
+            ellipse at 78% 50%,
+            rgba(216, 160, 165, .45),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #FFF1F0,
+            #F5DFE3
+        );
+
+    color: #210F19;
+}
+
+.app-theme.light #picks .order__lead {
+    color: #210F19;
+}
+
+.app-theme.light #picks .order::before {
+    color: #A45168;
+}
+
+.app-theme.light #picks .pick.glass,
+.app-theme.light #picks .stepper.glass {
+    --g-ink: #210F19;
+
+    background: #FFFFFF;
+    color: #210F19;
+    border: 1px solid #E6CDD3;
+}
+
+.app-theme.light #picks .pick.is-on {
+    --g-ink: #FFF1F0;
+
+    background: #782C49;
+    color: #FFF1F0;
+    box-shadow: 0 0 0 2px #D8A0A5;
+}
+
+.app-theme.light #picks .order__cta {
+    background: #782C49;
+    color: #FFFFFF;
+}
+
+.app-theme.light #picks .order__cta:hover:not(:disabled) {
+    background: #602139;
+}

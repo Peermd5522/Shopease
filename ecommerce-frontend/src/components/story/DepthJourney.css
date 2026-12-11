@@ -59,7 +59,7 @@
     width: 64%;
     height: 8%;
     border-radius: 50%;
-    background: rgba(8,16,31,.34);
+    background: rgba(25,10,18,.34);
     filter: blur(13px);
 }
 .depth-carton__shadow { left: 29%; width: 42%; bottom: 11%; }
@@ -92,11 +92,11 @@
     flex-direction: column;
     justify-content: center;
     padding: 22px;
-    color: #253547;
+    color: #422332;
     font-family: Georgia,serif;
 }
 .depth-face--front span { font-size: 36px; letter-spacing: -2px; font-weight: 700; }
-.depth-face--front em { color: #13458e; }
+.depth-face--front em { color: #782C49; }
 .depth-face--front small { font: 600 9px/1.4 system-ui,sans-serif; letter-spacing: .18em; margin-top: 7px; }
 .depth-face--back { transform: rotateY(180deg) translateZ(90px); background: #a47646; }
 .depth-face--left, .depth-face--right {
@@ -121,7 +121,7 @@
     top: -90px;
     left: 0;
     transform-origin: bottom center;
-    background: linear-gradient(90deg,#d9ad79 0 42%,#b8e4df 42% 58%,#d5a774 58%);
+    background: linear-gradient(90deg,#d9ad79 0 42%,#E5BFC3 42% 58%,#d5a774 58%);
 }
 .depth-flap--front { transform: translateZ(90px) rotateX(var(--front-lid)); }
 .depth-flap--back { transform: translateZ(-90px) rotateX(var(--back-lid)); }
