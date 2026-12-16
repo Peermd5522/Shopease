@@ -19,7 +19,11 @@ __pycache__/
 !.env.example
 
 # Python
+venv/
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 
 # Local archives
 frontend-src.zip

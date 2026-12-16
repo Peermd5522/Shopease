@@ -1,10 +1,13 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../../context/AuthContext";
 import { useParams } from "react-router-dom";
 import "../../styles/admin/EditProduct.css";
 import Toast from "../../components/Toast";
 import { API_URL } from "../../config";
 
 function EditProduct() {
+    const { token } = useContext(AuthContext);
+    const [busy, setBusy] = useState(false);
 
     const { id } = useParams();
 
@@ -17,7 +20,7 @@ function EditProduct() {
         price: "",
         rating: "",
         stock: "",
-        brand: "",
+        brand: "", sku: "", active: true,
         image: ""
     });
 
@@ -32,7 +35,7 @@ function EditProduct() {
             try {
 
                 const response = await fetch(
-                    `${API_URL}/products/${id}`
+                    `${API_URL}/store-admin/products/${id}`, { headers: { Authorization: `Bearer ${token}` } }
                 );
 
                 if (!response.ok) {
@@ -45,13 +48,13 @@ function EditProduct() {
 
                 setFormData({
                     name: data.name,
-                    description: data.description,
+                    description: data.description || "",
                     category: data.category,
                     price: data.price,
-                    rating: data.rating,
+                    rating: data.rating ?? 0,
                     stock: data.stock,
-                    brand: data.brand,
-                    image: data.image
+                    brand: data.brand || "", sku: data.sku || "", active: data.active !== false,
+                    image: data.image || ""
                 });
 
             } catch (error) {
@@ -67,7 +70,7 @@ function EditProduct() {
 
         fetchProduct();
 
-    }, [id]);
+    }, [id, token]);
 
 
     const handleChange = (e) => {
@@ -83,6 +86,8 @@ function EditProduct() {
     const handleSubmit = async (e) => {
 
         e.preventDefault();
+        if (busy || !product) return;
+        setBusy(true);
 
         try {
 
@@ -92,11 +97,12 @@ function EditProduct() {
                     method: "PUT",
 
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
                     },
 
                     body: JSON.stringify({
-                        ...formData,
+                        ...formData, expectedStock: product.stock,
                         price: Number(formData.price),
                         rating: Number(formData.rating),
                         stock: Number(formData.stock)
@@ -113,6 +119,7 @@ function EditProduct() {
                 );
             }
 
+            setProduct(data.product);
             setToastMessage("Product updated successfully");
             setShowToast(true);
 
@@ -130,7 +137,7 @@ function EditProduct() {
 
             alert(error.message);
 
-        }
+        } finally { setBusy(false); }
 
     };
 
@@ -250,7 +257,7 @@ function EditProduct() {
 
                         <input
                             id="price"
-                            type="number"
+                            type="number" step="0.01" min="0.01"
                             name="price"
                             placeholder="Enter price"
                             value={formData.price}
@@ -268,7 +275,7 @@ function EditProduct() {
 
                         <input
                             id="rating"
-                            type="number"
+                            type="number" step="0.1" min="0" max="5"
                             name="rating"
                             placeholder="Enter rating"
                             value={formData.rating}
@@ -316,8 +323,10 @@ function EditProduct() {
                 </div>
 
 
+                <div className="form-group"><label htmlFor="sku">SKU / inventory code</label><input id="sku" type="text" name="sku" value={formData.sku} onChange={handleChange} /></div>
+                <label style={{display:"flex",gap:10,alignItems:"center",marginBottom:18}}><input type="checkbox" checked={formData.active} onChange={e=>setFormData(previous=>({...previous,active:e.target.checked}))} /> Available in store</label>
                 <button
-                    type="submit"
+                    type="submit" disabled={busy}
                     className="update-product-button"
                 >
                     Update Product

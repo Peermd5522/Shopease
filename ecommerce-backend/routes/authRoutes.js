@@ -14,14 +14,16 @@ router.post("/signup", async (req, res) => {
         const { name, email, password } = req.body;
 
         // Check required fields
-        if (!name || !email || !password) {
+        if (typeof name !== "string" || typeof email !== "string" || typeof password !== "string" ||
+            !name.trim() || name.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || email.length > 254 ||
+            [...password].length < 15 || Buffer.byteLength(password, "utf8") > 72) {
             return res.status(400).json({
-                message: "All fields are required"
+                message: "Enter a valid name, email and password (at least 15 characters, max 72 UTF-8 bytes)."
             });
         }
 
         // Check if user already exists
-        const existingUser = await User.findOne({ email });
+        const existingUser = await User.findOne({ email: email.trim().toLowerCase() });
 
         if (existingUser) {
             return res.status(400).json({
@@ -35,7 +37,7 @@ router.post("/signup", async (req, res) => {
         // Create user
         const user = await User.create({
             name,
-            email,
+            email: email.trim().toLowerCase(),
             password: hashedPassword
         });
 
@@ -68,16 +70,16 @@ router.post("/login", async (req, res) => {
         const { email, password } = req.body;
 
         // Check required fields
-        if (!email || !password) {
+        if (typeof email !== "string" || typeof password !== "string" || !email.trim() || !password) {
             return res.status(400).json({
                 message: "Email and password are required"
             });
         }
 
         // Find user
-        const user = await User.findOne({ email });
+        const user = await User.findOne({ email: email.trim().toLowerCase() }).select("+googleSub +passwordConfigured +authVersion +disabledAt");
 
-        if (!user) {
+        if (!user || user.disabledAt || (user.googleSub && user.passwordConfigured !== true)) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
@@ -98,7 +100,8 @@ router.post("/login", async (req, res) => {
         const token = jwt.sign(
             {
                 id: user._id,
-                role: user.role
+                role: user.role,
+                authVersion: user.authVersion ?? 0
             },
             process.env.JWT_SECRET,
             {
@@ -214,5 +217,9 @@ router.get(
 
     }
 );
+
+router.use("/google", require("./googleAuthRoutes"));
+router.use("/password", require("./passwordRoutes"));
+router.use("/recovery", require("./recoveryRoutes"));
 
 module.exports = router;

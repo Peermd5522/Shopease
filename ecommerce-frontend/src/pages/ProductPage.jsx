@@ -1,9 +1,11 @@
+import { money } from "../lib/storeApi";
 
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 import "../styles/ProductPage.css";
 import { API_URL } from "../config";
+import { fetchRecommendations, getCategoryFallback } from "../lib/recommendations";
 
 function ProductPage(props) {
     const { id } = useParams();
@@ -22,6 +24,10 @@ function ProductDetails({ id, ...props }) {
 
     const [product, setProduct] = useState(null);
     const [error, setError] = useState("");
+    const [recommendations, setRecommendations] = useState({
+        status: "loading",
+        products: []
+    });
 
     useEffect(() => {
         const controller = new AbortController();
@@ -52,6 +58,27 @@ function ProductDetails({ id, ...props }) {
         };
     }, [id]);
 
+    useEffect(() => {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 15000);
+        let active = true;
+
+        fetchRecommendations(API_URL, id, controller.signal)
+            .then((products) => {
+                if (active) setRecommendations({ status: "ready", products });
+            })
+            .catch(() => {
+                if (active) setRecommendations({ status: "unavailable", products: [] });
+            })
+            .finally(() => clearTimeout(timeout));
+
+        return () => {
+            active = false;
+            clearTimeout(timeout);
+            controller.abort();
+        };
+    }, [id]);
+
     if (error) {
         return (
             <div className="product-page">
@@ -65,13 +92,10 @@ function ProductDetails({ id, ...props }) {
         return <div className="product-page">Loading product...</div>;
     }
 
-    const relatedProducts = (props.products || [])
-        .filter(
-            (item) =>
-                item.category === product.category &&
-                item._id !== product._id
-        )
-        .slice(0, 4);
+    const isFallback = recommendations.status === "unavailable";
+    const relatedProducts = isFallback
+        ? getCategoryFallback(props.products, product)
+        : recommendations.products;
 
     const rating = Math.max(
         0,
@@ -140,7 +164,7 @@ function ProductDetails({ id, ...props }) {
                     <div className="product-price-row">
 
                         <h2 className="product-detail-price">
-                            ₹{Number(product.price).toLocaleString("en-IN")}
+                            {money(product.price)}
                         </h2>
 
                         <p
@@ -173,7 +197,22 @@ function ProductDetails({ id, ...props }) {
             {/* Related Products */}
             <section className="related-section">
 
-                <h2>Related Products</h2>
+                <h2>{isFallback ? "Related Products" : "AI Recommendations"}</h2>
+
+                {recommendations.status === "loading" && (
+                    <p className="recommendation-status" role="status">
+                        Finding similar products…
+                    </p>
+                )}
+                {isFallback && (
+                    <p className="recommendation-status" role="status">
+                        AI recommendations are temporarily unavailable.
+                        {relatedProducts.length > 0 && " Showing products from the same category instead."}
+                    </p>
+                )}
+                {recommendations.status === "ready" && relatedProducts.length === 0 && (
+                    <p className="recommendation-status">No similar products found.</p>
+                )}
 
                 <div className="products">
                     {relatedProducts.map((item) => (

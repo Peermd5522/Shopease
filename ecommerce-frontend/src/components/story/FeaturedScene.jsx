@@ -1,3 +1,4 @@
+import { money } from "../../lib/storeApi";
 
 import { useMemo, useState } from "react";
 import { Minus, Plus } from "lucide-react";
@@ -78,7 +79,7 @@ function FeaturedScene({ catalog = [], addToCart }) {
                             >
                                 <span className="pick__cat">{p ? prettify(p.category) : "\u00A0"}</span>
                                 <span className="pick__name">{p ? p.name : "\u00A0"}</span>
-                                <strong className="pick__price">{p ? `₹${p.price}` : "\u00A0"}</strong>
+                                <strong className="pick__price">{p ? money(p.price) : "\u00A0"}</strong>
                             </button>
                         ))}
                     </div>

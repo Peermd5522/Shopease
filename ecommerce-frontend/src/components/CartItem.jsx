@@ -1,3 +1,4 @@
+import { money } from "../lib/storeApi";
 import "./CartItem.css";
 
 function CartItem(props) {
@@ -28,7 +29,7 @@ function CartItem(props) {
                 </p>
 
                 <p className="price">
-                    ₹{props.item.price}
+                    {money(props.item.price)}
                 </p>
 
             </div>

@@ -1,4 +1,4 @@
-﻿import {
+import {
     createContext,
     useEffect,
     useState
@@ -100,7 +100,9 @@ function AuthProvider({ children }) {
 
     const isPublicRoute =
         pathname === "/login" ||
-        pathname === "/signup";
+        pathname === "/signup" ||
+        pathname === "/forgot-password" ||
+        pathname === "/reset-password";
 
     return (
 

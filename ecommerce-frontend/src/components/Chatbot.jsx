@@ -1,3 +1,4 @@
+import { money } from "../lib/storeApi";
 
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -113,7 +114,7 @@ function Chatbot({ isOpen, onClose }) {
                                                 {product.name}
                                             </button>
 
-                                            <p>₹{product.price}</p>
+                                            <p>{money(product.price)}</p>
 
                                             <p>
                                                 ⭐ {product.rating || 0}

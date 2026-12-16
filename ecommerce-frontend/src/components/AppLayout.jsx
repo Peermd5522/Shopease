@@ -39,15 +39,13 @@ function AppLayout({
         );
     }
 
-    if (path === "/" || path === "/login") {
+    if (path === "/" || path === "/login" || path === "/signup" || path === "/forgot-password" || path === "/reset-password") {
         return children;
     }
 
     const handleBack = () => {
 
-        if (path === "/signup") {
-            navigate("/login");
-        } else if (path === "/checkout") {
+        if (path === "/checkout") {
             navigate("/cart");
         } else if (path === "/order-success") {
             navigate("/home", { replace: true });

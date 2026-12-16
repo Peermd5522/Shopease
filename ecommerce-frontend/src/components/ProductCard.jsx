@@ -1,3 +1,4 @@
+import { money } from "../lib/storeApi";
 
 import { useNavigate } from "react-router-dom";
 import { Heart, Star } from "lucide-react";
@@ -84,7 +85,7 @@ function ProductCard(props) {
                 </p>
 
                 <h2 className="product-price">
-                    ₹{props.product.price}
+                    {money(props.product.price)}
                 </h2>
 
                 <p className="product-stock">

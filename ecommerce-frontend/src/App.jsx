@@ -1,3 +1,7 @@
+import PasswordRecovery from "./pages/auth/PasswordRecovery";
+import OrderHistory from "./pages/OrderHistory";
+import AdminCustomers from "./pages/admin/AdminCustomers";
+import AdminOrders from "./pages/admin/AdminOrders";
 
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
@@ -53,7 +57,9 @@ function App() {
 
     const isAuthRoute =
         location.pathname === "/login" ||
-        location.pathname === "/signup";
+        location.pathname === "/signup" ||
+        location.pathname === "/forgot-password" ||
+        location.pathname === "/reset-password";
 
     const isAdminRoute =
         location.pathname.startsWith("/admin");
@@ -103,6 +109,7 @@ function App() {
     // TOAST
 
     const [showToast, setShowToast] = useState(false);
+    const [toastText, setToastText] = useState("Added to Bag");
 
 
     // CHATBOT
@@ -155,8 +162,8 @@ function App() {
     // FETCH PRODUCTS
 
     useEffect(() => {
-
-        fetch(`${API_URL}/products`)
+        const controller = new AbortController();
+        fetch(`${API_URL}/products`, { signal: controller.signal })
             .then((response) => {
                 if (!response.ok) {
                     throw new Error("Unable to fetch products.");
@@ -169,13 +176,18 @@ function App() {
                     throw new Error("Invalid product data.");
                 }
 
+                if (controller.signal.aborted) return;
                 setProducts(data);
+                setCart(previous => previous.map(item => {
+                    const fresh = data.find(product => product._id === item._id);
+                    return fresh ? { ...item, ...fresh, quantity: item.quantity } : item;
+                }));
             })
             .catch((error) => {
-                console.error("Error fetching products:", error);
+                if (!controller.signal.aborted) console.error("Error fetching products:", error);
             });
-
-    }, []);
+        return () => controller.abort();
+    }, [location.pathname]);
 
 
     // GET CATEGORIES
@@ -184,9 +196,10 @@ function App() {
         ...new Set(
             products.map((product) => product.category)
         )
-    ].filter((category) =>
-        featuredCategories.includes(category)
-    );
+    ].filter(Boolean).sort((a, b) => {
+        const ai = featuredCategories.indexOf(a), bi = featuredCategories.indexOf(b);
+        return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi) || a.localeCompare(b);
+    });
 
 
     // FILTER PRODUCTS BY CATEGORY
@@ -295,6 +308,15 @@ function App() {
             (item) => item._id === product._id
         );
 
+        const available = Number(products.find(item => item._id === product._id)?.stock ?? product.stock);
+        if (!Number.isFinite(available) || available < (existingItem?.quantity || 0) + amount) {
+            setToastText("Not enough stock available");
+            setShowToast(true);
+            setTimeout(() => setShowToast(false), 2500);
+            return;
+        }
+        setToastText("Added to Bag");
+
         if (existingItem) {
 
             setCart(
@@ -386,7 +408,14 @@ function App() {
     // INCREASE QUANTITY
 
     function increaseQuantity(id) {
-
+        const currentItem = cart.find(item => item._id === id);
+        const available = Number(products.find(item => item._id === id)?.stock ?? currentItem?.stock);
+        if (!currentItem || !Number.isFinite(available) || currentItem.quantity >= available) {
+            setToastText("Not enough stock available");
+            setShowToast(true);
+            setTimeout(() => setShowToast(false), 2500);
+            return;
+        }
         setCart(
             cart.map((item) =>
                 item._id === id
@@ -459,7 +488,7 @@ function App() {
 
                     <Toast
                         show={showToast}
-                        message="Added to Bag"
+                        message={toastText}
                     />
 
 
@@ -484,6 +513,11 @@ function App() {
                     {/* ROUTES */}
 
                     <Routes>
+                        <Route path="/forgot-password" element={<PasswordRecovery key="forgot" />} />
+                        <Route path="/reset-password" element={<PasswordRecovery key="reset" />} />
+                        <Route path="/orders" element={<ProtectedRoute><OrderHistory /></ProtectedRoute>} />
+                        <Route path="/admin/orders" element={<AdminRoute><AdminOrders /></AdminRoute>} />
+                        <Route path="/admin/customers" element={<AdminRoute><AdminCustomers /></AdminRoute>} />
 
                         <Route
                             path="/"
@@ -492,12 +526,12 @@ function App() {
 
                         <Route
                             path="/login"
-                            element={<Login />}
+                            element={<Login theme={theme} toggleTheme={toggleTheme} />}
                         />
 
                         <Route
                             path="/signup"
-                            element={<Signup />}
+                            element={<Signup theme={theme} toggleTheme={toggleTheme} />}
                         />
 
                         <Route

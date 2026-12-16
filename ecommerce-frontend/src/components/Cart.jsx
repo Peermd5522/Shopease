@@ -1,3 +1,4 @@
+import { money } from "../lib/storeApi";
 import CartItem from "./CartItem";
 import { useNavigate } from "react-router-dom";
 import "./Cart.css";
@@ -54,7 +55,7 @@ function Cart(props) {
 
                         <span>Subtotal</span>
 
-                        <span>₹{props.total.toFixed(2)}</span>
+                        <span>{money(props.total)}</span>
 
                     </div>
 
@@ -74,7 +75,7 @@ function Cart(props) {
 
                         <div className="checkout-section">
 
-                            <span>₹{props.total.toFixed(2)}</span>
+                            <span>{money(props.total)}</span>
 
                             <button
                                 className="checkout-button"

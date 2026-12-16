@@ -1,0 +1,45 @@
+/* A short, two-column provider row, above the email form. */
+.se-social { display: grid; gap: 10px; margin: 0 0 15px; min-width: 0; }
+.se-social-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+.se-social-google-wrap { min-width: 0; }
+.se-social-divider { display: flex; align-items: center; gap: 12px; color: var(--auth-muted); font-size: 12px; }
+.se-social-divider::before, .se-social-divider::after { content: ""; height: 1px; flex: 1; background: var(--auth-line); }
+.se-social-google { min-height: 40px; width: 100%; min-width: 0; display: grid; place-items: center; }
+.se-social-google[data-hidden="true"] { min-height: 0; height: 0; overflow: hidden; visibility: hidden; }
+.se-social-google[inert] { pointer-events: none; opacity: .65; }
+.se-social-status { display: flex; justify-content: center; align-items: center; gap: 6px; min-height: 40px; color: var(--auth-muted); font-size: 12px; text-align: center; }
+.app-theme .se-social-unavailable,
+.app-theme .se-social-retry {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--auth-line);
+    background: var(--auth-track);
+    color: var(--auth-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+}
+.app-theme .se-social-unavailable { opacity: .8; cursor: not-allowed; }
+.app-theme .se-social-apple {
+    display: grid;
+    place-content: center;
+    gap: 0;
+    padding: 3px 7px;
+    line-height: 1.2;
+    text-align: center;
+}
+.se-social-apple span { font-size: 13px; }
+.se-social-apple small { font-size: 10px; font-weight: 500; }
+.app-theme .se-social-retry { background: var(--auth-input); color: var(--auth-text); cursor: pointer; }
+@media (max-width: 350px) {
+    .se-social-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .se-social-apple small { font-size: 9px; }
+}

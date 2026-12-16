@@ -1,3 +1,4 @@
+import { money } from "../../lib/storeApi";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../styles/admin/AdminProducts.css";
@@ -33,7 +34,7 @@ function AdminProducts() {
             try {
 
                 const response = await fetch(
-                    `${API_URL}/products`
+                    `${API_URL}/store-admin/products`, { headers: { Authorization: `Bearer ${token}` } }
                 );
 
                 if (!response.ok) {
@@ -57,11 +58,11 @@ function AdminProducts() {
 
         fetchProducts();
 
-    }, []);
+    }, [token]);
 
 
     // =========================
-    // Delete Product
+    // Archive Product
     // =========================
 
     const handleDelete = async (id) => {
@@ -92,7 +93,7 @@ function AdminProducts() {
             // Show success toast
 
             setToastMessage(
-                "Product deleted successfully"
+                "Product archived successfully"
             );
 
             setShowToast(true);
@@ -106,9 +107,7 @@ function AdminProducts() {
             // Remove deleted product from UI
 
             setProducts((prevProducts) =>
-                prevProducts.filter(
-                    (product) => product._id !== id
-                )
+                prevProducts.map(product => product._id === id ? {...product, active:false} : product)
             );
 
 
@@ -301,8 +300,10 @@ function AdminProducts() {
 
 
                                 <p className="admin-product-price">
-                                    ₹{product.price}
+                                    {money(product.price)}
                                 </p>
+                                <p style={{ fontWeight: 600 }}>{product.active === false ? "Archived" : product.stock === 0 ? "Out of stock" : product.stock <= 5 ? "Low stock" : "In stock"} · {product.stock} units</p>
+                                {product.sku && <p>SKU: {product.sku}</p>}
 
                             </div>
 
@@ -330,11 +331,12 @@ function AdminProducts() {
 
                                 <button
                                     className="delete-product-button"
+                                    disabled={product.active === false}
                                     onClick={() =>
                                         setDeleteProduct(product)
                                     }
                                 >
-                                    Delete
+                                    Archive
                                 </button>
 
                             </div>
@@ -381,12 +383,12 @@ function AdminProducts() {
 
 
                         <h2>
-                            Delete Product?
+                            Archive Product?
                         </h2>
 
 
                         <p>
-                            Are you sure you want to delete{" "}
+                            Are you sure you want to archive{" "}
 
                             <strong>
                                 {deleteProduct.name}
@@ -424,7 +426,7 @@ function AdminProducts() {
 
                                 }}
                             >
-                                Delete
+                                Archive
                             </button>
 
 

@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../context/AuthContext";
 import Toast from "../../components/Toast";
 import "../../styles/admin/AddProduct.css";
 import { API_URL } from "../../config";
 
 function AddProduct() {
+    const { token } = useContext(AuthContext);
+    const [busy, setBusy] = useState(false);
 
     const [product, setProduct] = useState({
         name: "",
@@ -13,6 +16,7 @@ function AddProduct() {
         rating: "",
         stock: "",
         brand: "",
+        sku: "",
         image: ""
     });
 
@@ -31,6 +35,8 @@ function AddProduct() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (busy) return;
+        setBusy(true);
 
         try {
 
@@ -39,7 +45,8 @@ function AddProduct() {
                 {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/json"
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
                     },
                     body: JSON.stringify({
                         ...product,
@@ -80,6 +87,7 @@ function AddProduct() {
                 rating: "",
                 stock: "",
                 brand: "",
+                sku: "",
                 image: ""
             });
 
@@ -91,7 +99,7 @@ function AddProduct() {
             );
 
             alert(error.message);
-        }
+        } finally { setBusy(false); }
     };
 
     return (
@@ -204,7 +212,7 @@ function AddProduct() {
 
                         <input
                             id="price"
-                            type="number"
+                            type="number" step="0.01" min="0.01"
                             name="price"
                             placeholder="Enter price"
                             value={product.price}
@@ -222,7 +230,7 @@ function AddProduct() {
 
                         <input
                             id="rating"
-                            type="number"
+                            type="number" step="0.1" min="0" max="5"
                             name="rating"
                             placeholder="Enter rating"
                             value={product.rating}
@@ -270,8 +278,11 @@ function AddProduct() {
                 </div>
 
 
+                <div className="form-group"><label htmlFor="sku">SKU / inventory code</label>
+                    <input id="sku" type="text" name="sku" value={product.sku} onChange={handleChange} /></div>
                 <button
                     type="submit"
+                    disabled={busy}
                     className="submit-product-button"
                 >
                     Add Product

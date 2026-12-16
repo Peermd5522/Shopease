@@ -1,5 +1,6 @@
+import PasswordSettings from "./PasswordSettings";
 
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/AuthContext";
@@ -334,6 +335,9 @@ function ProfilePage() {
                     )}
 
                     {/* Logout */}
+                    <Link to="/orders" className="profile-edit-btn" style={{ display: "block", padding: "13px 18px", borderRadius: "999px", marginTop: 18, textDecoration: "none" }}>My orders</Link>
+                    <PasswordSettings />
+
                     <button
                         type="button"
                         className="profile-logout-btn"

@@ -1,8 +1,9 @@
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useContext, useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./CheckoutPage.css";
-import { API_URL } from "../config";
+import { AuthContext } from "../context/AuthContext";
+import { storeApi, money } from "../lib/storeApi";
 
 function CheckoutPage(props) {
     const [customerName, setCustomerName] = useState("");
@@ -11,48 +12,47 @@ function CheckoutPage(props) {
     const [error, setError] = useState("");
 
     const navigate = useNavigate();
+    const { token, user } = useContext(AuthContext);
+    const [method, setMethod] = useState("cod");
+    const [online, setOnline] = useState(false);
+    const [busy, setBusy] = useState(false);
+    const submitting = useRef(false);
+    useEffect(() => {
+        const controller = new AbortController();
+        storeApi(token, "/orders/options", { signal: controller.signal })
+            .then(data => setOnline(data.razorpayTest))
+            .catch(err => { if (!controller.signal.aborted) setError(err.message); });
+        return () => controller.abort();
+    }, [token]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (submitting.current || !props.cart.length) return;
+        submitting.current = true;
+        setBusy(true);
         setError("");
-
         try {
-            const orderItems = props.cart.map((item) => ({
-                productId: item._id,
-                name: item.name,
-                price: item.price,
-                quantity: item.quantity,
-                image: item.image
-            }));
-
-            const response = await fetch(`${API_URL}/orders`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    customerName,
-                    phone,
-                    address,
-                    items: orderItems,
-                    total: props.total
-                })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Order placement failed");
+            const keyName = "se-checkout-request-" + (user?._id || user?.id || "customer");
+            let requestKey = sessionStorage.getItem(keyName);
+            if (!requestKey) {
+                requestKey = crypto.randomUUID();
+                sessionStorage.setItem(keyName, requestKey);
             }
-
-            console.log("Order placed:", data);
-
+            const data = await storeApi(token, "/orders", {
+                method: "POST",
+                body: { customerName, phone, address, paymentMethod: method, requestKey,
+                    items: props.cart.map(item => ({ productId: item._id, quantity: item.quantity })),
+                    expectedTotal: Number(props.total.toFixed(2))
+                }
+            });
+            sessionStorage.removeItem(keyName);
             props.clearCart();
-            navigate("/order-success");
-
-        } catch (error) {
-            console.error("Order failed:", error);
-            setError(error.message || "Something went wrong.");
+            navigate(data.order.status === "awaiting_payment" ? "/orders" : "/order-success", { state: { orderId: data.order._id } });
+        } catch (err) {
+            setError(err.message || "Order placement failed.");
+        } finally {
+            submitting.current = false;
+            setBusy(false);
         }
     };
 
@@ -84,7 +84,7 @@ function CheckoutPage(props) {
                             <input
                                 type="text"
                                 placeholder="Enter your full name"
-                                value={customerName}
+                                value={customerName} disabled={busy}
                                 onChange={(e) => setCustomerName(e.target.value)}
                                 required
                             />
@@ -95,7 +95,7 @@ function CheckoutPage(props) {
                             <input
                                 type="tel"
                                 placeholder="Enter your phone number"
-                                value={phone}
+                                value={phone} disabled={busy}
                                 onChange={(e) => setPhone(e.target.value)}
                                 required
                             />
@@ -105,7 +105,7 @@ function CheckoutPage(props) {
                             <label>Delivery address</label>
                             <textarea
                                 placeholder="Enter your complete delivery address"
-                                value={address}
+                                value={address} disabled={busy}
                                 onChange={(e) => setAddress(e.target.value)}
                                 required
                             />
@@ -113,8 +113,17 @@ function CheckoutPage(props) {
 
                     </div>
 
+                    <fieldset style={{ border: 0, padding: 0, margin: "18px 0" }} disabled={busy}>
+                        <legend style={{ fontWeight: 700, marginBottom: 10 }}>Payment method</legend>
+                        <label style={{ display: "block", marginBottom: 8 }}>
+                            <input type="radio" name="payment" checked={method === "cod"} onChange={() => setMethod("cod")} /> Cash on delivery (test)
+                        </label>
+                        <label style={{ display: "block" }}>
+                            <input type="radio" name="payment" checked={method === "razorpay_test"} onChange={() => setMethod("razorpay_test")} disabled={!online} /> Razorpay test payment {online ? "" : "(not configured)"}
+                        </label>
+                    </fieldset>
                     {error && (
-                        <p className="checkout-error">{error}</p>
+                        <div><p className="checkout-error" role="alert">{error}</p><Link to="/orders">Check my orders before retrying</Link></div>
                     )}
 
                 </section>
@@ -141,11 +150,11 @@ function CheckoutPage(props) {
 
                                 <div className="checkout-item-info">
                                     <h3>{item.name}</h3>
-                                    <p>₹{item.price} × {item.quantity}</p>
+                                    <p>{money(item.price)} × {item.quantity}</p>
                                 </div>
 
                                 <strong>
-                                    ₹{(item.price * item.quantity).toFixed(2)}
+                                    {money(item.price * item.quantity)}
                                 </strong>
 
                             </div>
@@ -155,15 +164,15 @@ function CheckoutPage(props) {
 
                     <div className="checkout-total">
                         <span>Total</span>
-                        <strong>₹{Number(props.total).toFixed(2)}</strong>
+                        <strong>{money(props.total)}</strong>
                     </div>
 
                     <button
                         className="place-order-btn"
                         type="submit"
-                        disabled={props.cart.length === 0}
+                        disabled={props.cart.length === 0 || busy}
                     >
-                        Place Order <span>→</span>
+                        {busy ? "Submitting..." : method === "razorpay_test" ? "Continue to test payment" : "Place Order"} <span>→</span>
                     </button>
 
                     <p className="checkout-secure-note">

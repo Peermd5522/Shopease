@@ -196,6 +196,12 @@
     color: var(--text);
 }
 
+.recommendation-status {
+    color: var(--text-secondary);
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
 .related-section .products {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

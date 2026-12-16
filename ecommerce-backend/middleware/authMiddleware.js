@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 
-const authMiddleware = (req, res, next) => {
+const authMiddleware = async (req, res, next) => {
 
     try {
 
@@ -29,6 +29,12 @@ const authMiddleware = (req, res, next) => {
             token,
             process.env.JWT_SECRET
         );
+
+        // Only the isolated Google test environment enables version checks.
+        // Production remains unchanged until a separate reviewed migration.
+        if (process.env.GOOGLE_AUTH_LOCAL_TEST === "true") {
+            await require("./localAuthSession").assertLocalSession(decoded);
+        }
 
         req.user = decoded;
 
