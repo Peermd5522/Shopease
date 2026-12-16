@@ -6,15 +6,14 @@ const Order=require("../models/Order");
 const MailJob=require("../models/MailJob");
 const authMiddleware=require("../middleware/authMiddleware");
 const adminMiddleware=require("../middleware/adminMiddleware");
+const {productAdminAccess}=require("../middleware/productAdminAccess");
 const {storeGuard,bad,handle,text,validId}=require("../services/storeGuard");
 const {cancelOrder}=require("./orderRoutes");
 const router=express.Router();
-router.use(storeGuard,authMiddleware,adminMiddleware);
-
-router.get("/products",async(req,res)=>{
+router.get("/products",authMiddleware,productAdminAccess,async(req,res)=>{
     try{res.json(await Product.find().sort({name:1}).limit(1000).lean());}catch(error){handle(res,error);}
 });
-router.get("/products/:id",async(req,res)=>{
+router.get("/products/:id",authMiddleware,productAdminAccess,async(req,res)=>{
     try{
         if(!validId(req.params.id))throw bad("Invalid product ID.");
         const product=await Product.findById(req.params.id);
@@ -22,6 +21,8 @@ router.get("/products/:id",async(req,res)=>{
         res.json(product);
     }catch(error){handle(res,error);}
 });
+// Customer and order management still require the isolated commerce sandbox.
+router.use(storeGuard,authMiddleware,adminMiddleware);
 router.get("/customers",async(req,res)=>{
     try{
         const count=await User.countDocuments({role:"customer"});

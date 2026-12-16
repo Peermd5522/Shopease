@@ -11,6 +11,9 @@ function AdminProducts() {
     const { token } = useContext(AuthContext);
 
     const [products, setProducts] = useState([]);
+    const [loadError, setLoadError] = useState("");
+    const [loading, setLoading] = useState(true);
+    const [reload, setReload] = useState(0);
 
     const [deleteProduct, setDeleteProduct] = useState(null);
 
@@ -28,37 +31,32 @@ function AdminProducts() {
     // =========================
 
     useEffect(() => {
+        if (!token) return;
+        const controller = new AbortController();
 
-        const fetchProducts = async () => {
-
+        async function fetchProducts() {
+            setLoading(true);
+            setLoadError("");
             try {
-
-                const response = await fetch(
-                    `${API_URL}/store-admin/products`, { headers: { Authorization: `Bearer ${token}` } }
-                );
-
-                if (!response.ok) {
-                    throw new Error("Failed to fetch products");
+                const response = await fetch(API_URL + "/store-admin/products", {
+                    headers: { Authorization: "Bearer " + token },
+                    signal: controller.signal
+                });
+                const data = await response.json().catch(() => null);
+                if (!response.ok || !Array.isArray(data)) {
+                    throw new Error(data?.message || "Could not load the product catalog.");
                 }
-
-                const data = await response.json();
-
-                setProducts(data);
-
+                if (!controller.signal.aborted) setProducts(data);
             } catch (error) {
-
-                console.error(
-                    "Error fetching products:",
-                    error
-                );
-
+                if (!controller.signal.aborted) setLoadError(error.message);
+            } finally {
+                if (!controller.signal.aborted) setLoading(false);
             }
-
-        };
+        }
 
         fetchProducts();
-
-    }, [token]);
+        return () => controller.abort();
+    }, [token, reload]);
 
 
     // =========================
@@ -186,6 +184,7 @@ function AdminProducts() {
 
                 <button
                     className="add-product-button"
+                    disabled={loading || Boolean(loadError)}
                     onClick={() =>
                         navigate("/admin/products/add")
                     }
@@ -250,20 +249,30 @@ function AdminProducts() {
             </div>
 
 
-            <p className="admin-product-count">
+            {!loading && !loadError && (
+                <p className="admin-product-count">
 
-                {filteredProducts.length}{" "}
+                    {filteredProducts.length}{" "}
 
-                {filteredProducts.length === 1
-                    ? "product"
-                    : "products"}
+                    {filteredProducts.length === 1
+                        ? "product"
+                        : "products"}
 
-            </p>
+                </p>
+            )}
 
 
             <div className="admin-products-grid">
 
-                {filteredProducts.length > 0 ? (
+                {loading ? (
+                    <p role="status">Loading products…</p>
+                ) : loadError ? (
+                    <div className="admin-products-empty" role="alert">
+                        <h2>Could not load products</h2>
+                        <p>{loadError}</p>
+                        <button onClick={() => setReload(count => count + 1)}>Try again</button>
+                    </div>
+                ) : filteredProducts.length > 0 ? (
 
                     filteredProducts.map((product) => (
 

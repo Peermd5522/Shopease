@@ -2,8 +2,8 @@
 const express=require("express");
 const Product=require("../models/Product");
 const authMiddleware=require("../middleware/authMiddleware");
-const adminMiddleware=require("../middleware/adminMiddleware");
-const {storeGuard,bad,handle,text,validId,cents}=require("../services/storeGuard");
+const {productAdminAccess}=require("../middleware/productAdminAccess");
+const {bad,handle,text,validId,cents}=require("../services/storeGuard");
 const router=express.Router();
 function fields(body={}){
     const name=text(body.name,160),category=text(body.category,80),brand=text(body.brand??"",120,false),
@@ -24,10 +24,10 @@ router.get("/:id",async(req,res)=>{
         res.json(product);
     }catch(error){handle(res,error);}
 });
-router.post("/",storeGuard,authMiddleware,adminMiddleware,async(req,res)=>{
+router.post("/",authMiddleware,productAdminAccess,async(req,res)=>{
     try{res.status(201).json({message:"Product added.",product:await Product.create(fields(req.body))});}catch(error){handle(res,error);}
 });
-router.put("/:id",storeGuard,authMiddleware,adminMiddleware,async(req,res)=>{
+router.put("/:id",authMiddleware,productAdminAccess,async(req,res)=>{
     try{
         if(!validId(req.params.id)||!Number.isInteger(req.body?.expectedStock))throw bad("Reload product details before saving.");
         const product=await Product.findOneAndUpdate({_id:req.params.id,stock:req.body.expectedStock},{$set:fields(req.body)},
@@ -36,7 +36,7 @@ router.put("/:id",storeGuard,authMiddleware,adminMiddleware,async(req,res)=>{
         res.json({message:"Product updated.",product});
     }catch(error){handle(res,error);}
 });
-router.delete("/:id",storeGuard,authMiddleware,adminMiddleware,async(req,res)=>{
+router.delete("/:id",authMiddleware,productAdminAccess,async(req,res)=>{
     try{
         if(!validId(req.params.id))throw bad("Invalid product ID.");
         const product=await Product.findByIdAndUpdate(req.params.id,{$set:{active:false}});
