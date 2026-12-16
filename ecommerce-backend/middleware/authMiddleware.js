@@ -30,10 +30,11 @@ const authMiddleware = async (req, res, next) => {
             process.env.JWT_SECRET
         );
 
-        // Only the isolated Google test environment enables version checks.
-        // Production remains unchanged until a separate reviewed migration.
+        // Verify account state for Google tokens and all isolated test sessions.
         if (process.env.GOOGLE_AUTH_LOCAL_TEST === "true") {
             await require("./localAuthSession").assertLocalSession(decoded);
+        } else if (decoded.provider === "google") {
+            await require("./localAuthSession").assertCurrentAccountSession(decoded);
         }
 
         req.user = decoded;

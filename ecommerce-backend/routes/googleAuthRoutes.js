@@ -8,43 +8,46 @@ const { randomBytes } = require("node:crypto");
 const { OAuth2Client } = require("google-auth-library");
 const { rateLimit } = require("express-rate-limit");
 const User = require("../models/User");
+const { googleAuthMode, googleOriginAllowed, normalizeGoogleEmail, createGoogleChallenges } = require("../services/googleAuthAccess");
 
 const router = express.Router();
 const google = new OAuth2Client();
-const origins = new Set(["http://localhost:5173", "http://127.0.0.1:5173"]);
-const challenges = new Map();
-const challengeLifetime = 5 * 60 * 1000;
-const challengeLimit = 1024;
+let challengeIndexReady;
 let indexReady;
 
-const prune = () => {
-    const now = Date.now();
-    for (const [nonce, challenge] of challenges) {
-        if (challenge.expiresAt <= now) challenges.delete(nonce);
-    }
-};
-
-function guardLocalTest(req, res, next) {
+function guardGoogleSignIn(req, res, next) {
     res.set("Cache-Control", "no-store");
     if (!process.env.GOOGLE_CLIENT_ID || !process.env.JWT_SECRET) {
         return res.status(503).json({ message: "Google sign-in is not configured." });
     }
 
-    // This implementation is deliberately limited to the isolated local test database.
-    if (process.env.GOOGLE_AUTH_LOCAL_TEST !== "true" ||
-        mongoose.connection.readyState !== 1 ||
-        mongoose.connection.name !== "shopease_google_auth_test" ||
-        !["127.0.0.1", "localhost"].includes(mongoose.connection.host)) {
-        return res.status(503).json({ message: "Google sign-in is available only in the local test database." });
+    const mode = googleAuthMode(process.env, mongoose.connection);
+    if (!mode) {
+        return res.status(503).json({ message: "Google sign-in is unavailable in this environment." });
     }
-
-    if (!origins.has(req.get("Origin"))) {
+    if (!googleOriginAllowed(mode, req.get("Origin"), process.env.GOOGLE_AUTH_ORIGIN)) {
         return res.status(403).json({ message: "Origin is not allowed." });
     }
     if (!req.is("application/json")) {
         return res.status(415).json({ message: "Expected JSON." });
     }
+    req.googleAuthMode = mode;
     next();
+}
+
+async function challengeStore() {
+    const collection = mongoose.connection.db.collection("google_signin_challenges");
+    if (!challengeIndexReady) {
+        challengeIndexReady = collection.createIndex(
+            { expiresAt: 1 },
+            { expireAfterSeconds: 0, name: "google_signin_challenge_expiry" }
+        ).catch(error => {
+            challengeIndexReady = null;
+            throw error;
+        });
+    }
+    await challengeIndexReady;
+    return createGoogleChallenges(collection);
 }
 
 const limiter = rateLimit({
@@ -55,24 +58,21 @@ const limiter = rateLimit({
     message: { message: "Too many Google sign-in attempts. Please try again later." }
 });
 
-router.use(guardLocalTest, limiter);
+router.use(guardGoogleSignIn, limiter);
 
-router.post("/challenge", (req, res) => {
-    prune();
-    if (challenges.size >= challengeLimit) {
-        return res.status(503).json({ message: "Sign-in is busy. Please try again shortly." });
+router.post("/challenge", async (req, res) => {
+    try {
+        const challenges = await challengeStore();
+        const nonce = await challenges.issue(req.get("Origin"));
+        return res.json({ nonce });
+    } catch (error) {
+        console.error("Google sign-in challenge operation failed:", error?.name || "Error");
+        return res.status(503).json({ message: "Unable to start Google sign-in. Please try again." });
     }
-    const nonce = randomBytes(32).toString("base64url");
-    challenges.set(nonce, {
-        expiresAt: Date.now() + challengeLifetime,
-        origin: req.get("Origin")
-    });
-    res.json({ nonce });
 });
 
 async function ensureAccountIndexes() {
-    // Do not create a Google-specific index on the production Atlas database.
-    // This function runs only after guardLocalTest checks the local connection.
+    // Only reached after an accepted environment and a verified one-time challenge.
     if (!indexReady) {
         indexReady = (async () => {
             await User.init();
@@ -105,28 +105,18 @@ router.post("/", async (req, res) => {
         return res.status(401).json({ message: "Google could not verify your sign-in. Please try again." });
     }
 
-    if (!payload ||
-        typeof payload.sub !== "string" || !payload.sub ||
-        typeof payload.email !== "string" || !payload.email ||
-        payload.email_verified !== true ||
-        typeof payload.nonce !== "string") {
-        return res.status(401).json({ message: "A verified Google account is required." });
+    const email = normalizeGoogleEmail(payload, req.googleAuthMode);
+    if (!email) {
+        return res.status(401).json({ message: "A verified Gmail or Google Workspace account is required." });
     }
-
-    prune();
-    const challenge = challenges.get(payload.nonce);
-    if (!challenge || challenge.origin !== req.get("Origin")) {
-        return res.status(401).json({ message: "This sign-in has expired. Please try again." });
-    }
-    // Consume synchronously before any account queries. A credential cannot be reused.
-    challenges.delete(payload.nonce);
 
     try {
-        await ensureAccountIndexes();
-        const email = payload.email.trim().toLowerCase();
-        if (!email || email.length > 254) {
-            return res.status(400).json({ message: "Invalid Google account email." });
+        const challenges = await challengeStore();
+        const consumed = await challenges.consume(payload.nonce, req.get("Origin"));
+        if (!consumed) {
+            return res.status(401).json({ message: "This sign-in has expired. Please try again." });
         }
+        await ensureAccountIndexes();
 
         let user = await User.findOne({ googleSub: payload.sub }).select("+authVersion +disabledAt");
 
@@ -165,7 +155,7 @@ router.post("/", async (req, res) => {
             return res.status(403).json({ message: "Please use your administrator sign-in method." });
         }
 
-        const token = jwt.sign({ id: user._id, role: "customer", authVersion: user.authVersion ?? 0 }, process.env.JWT_SECRET, { expiresIn: "1h" });
+        const token = jwt.sign({ id: user._id, role: "customer", authVersion: user.authVersion ?? 0, provider: "google" }, process.env.JWT_SECRET, { expiresIn: "1h" });
         return res.json({
             message: "Google sign-in successful",
             token,

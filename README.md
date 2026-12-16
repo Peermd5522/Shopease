@@ -54,9 +54,15 @@ Missing metadata, an empty catalog and unknown IDs are handled without attemptin
 
 This is **content-based, non-personalized recommendation**, not collaborative filtering or an LLM. Similarity scores measure overlap in product metadata; they are not purchase probabilities.
 
+## Production Google sign-in
+
+Create a Google OAuth web client with the public storefront URL as an authorized JavaScript origin. Use that same client ID in Vercel's Production environment as **VITE_GOOGLE_CLIENT_ID**, and in Render as **GOOGLE_CLIENT_ID** with **GOOGLE_AUTH_PRODUCTION=true**. Redeploy both services. The default origin is https://shopease-five-green.vercel.app. For a custom domain, set **GOOGLE_AUTH_ORIGIN** in Render to that HTTPS origin without a trailing slash.
+
+Use an active Google OAuth audience that includes your intended users. The backend verifies Google ID tokens, accepts verified Gmail or Google Workspace accounts, and creates customer accounts only. Existing email/password accounts are never linked automatically. The Render database user must be able to create the Google-subject unique index and the nonce expiration index. The Google client secret is not used in this flow.
+
 ## Local setup
 
-**Development status:** the latest Google authentication, password management, recovery, checkout, payment, email and store-admin upgrades are intentionally restricted to the isolated local test environment. Do not deploy the entire working tree over a production storefront until these restrictions and production readiness have been reviewed. The recommendation merge preserves all of these existing safety guards.
+**Development status:** Password management, recovery, checkout, payments, email, and customer/order administration remain restricted to the isolated local test environment. Product management is available to authenticated admins. Production Google sign-in is an optional, customer-only setup.
 
 Prerequisites: Git, a recent Node.js 22 LTS release (22.16+), Python 3.12+, and a MongoDB database (local or Atlas). The following commands use Windows PowerShell and assume you are in the repository root.
 
